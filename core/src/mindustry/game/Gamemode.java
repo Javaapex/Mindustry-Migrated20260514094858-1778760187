@@ -65,13 +65,15 @@ public enum Gamemode{
     }
 
     /** Applies this preset to this ruleset. */
-    public Rules apply(Rules in){
+    public Rules apply(Rules in) {
+        Objects.requireNonNull(in, "in cannot be null");
         rules.get(in);
         return in;
     }
 
     /** @return whether this mode can be played on the specified map. */
-    public boolean valid(Map map){
+    public boolean valid(Map map) {
+        Objects.requireNonNull(map, "map cannot be null");
         return validator.get(map);
     }
 

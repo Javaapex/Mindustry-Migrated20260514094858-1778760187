@@ -105,7 +105,7 @@ public class DirectionalForceProjector extends Block{
         x *= tilesize;
         y *= tilesize;
 
-        Tmp.v1.set(length - size/2f, (width + size/2f)).rotate(rotation * 90).add(x, y);
+        Tmp.v1.set(length - size/2f, (width + size/2f)).rotate(rotation * 90
         Tmp.v2.set(length - size/2f, -(width + size/2f)).rotate(rotation * 90).add(x, y);
 
         Drawf.dashLine(Color.lightGray, x, y, Tmp.v1.x, Tmp.v1.y);
@@ -255,7 +255,8 @@ public class DirectionalForceProjector extends Block{
         //TODO
         /*
         @Override
-        public void write(Writes write){
+        public void write(Writes write) {
+        Objects.requireNonNull(write, "write cannot be null");
             super.write(write);
             write.bool(broken);
             write.f(buildup);
@@ -264,7 +265,8 @@ public class DirectionalForceProjector extends Block{
         }
 
         @Override
-        public void read(Reads read, byte revision){
+        public void read(Reads read, byte revision) {
+        Objects.requireNonNull(read, "read cannot be null");
             super.read(read, revision);
             broken = read.bool();
             buildup = read.f();

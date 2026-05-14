@@ -33,7 +33,8 @@ public class RailBulletType extends BulletType{
     }
 
     @Override
-    public void handlePierce(Bullet b, float initialHealth, float x, float y){
+    public void handlePierce(Bullet b, float initialHealth, float x, float y) {
+        Objects.requireNonNull(b, "b cannot be null");
         float sub = Math.max(initialHealth * pierceDamageFactor, 0);
 
         if(b.damage <= 0){
@@ -81,12 +82,15 @@ public class RailBulletType extends BulletType{
     }
 
     @Override
-    public boolean testCollision(Bullet bullet, Building tile){
+    public boolean testCollision(Bullet bullet, Building tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
+        Objects.requireNonNull(bullet, "bullet cannot be null");
         return bullet.team != tile.team;
     }
 
     @Override
-    public void hitTile(Bullet b, Building build, float x, float y, float initialHealth, boolean direct){
+    public void hitTile(Bullet b, Building build, float x, float y, float initialHealth, boolean direct) {
+        Objects.requireNonNull(build, "build cannot be null");
         handlePierce(b, initialHealth, x, y);
     }
 }

@@ -26,7 +26,8 @@ public class ScatterFilter extends GenerateFilter{
     }
 
     @Override
-    public void apply(GenerateInput in){
+    public void apply(GenerateInput in) {
+        Objects.requireNonNull(in, "in cannot be null");
 
         if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){
             if(!block.isOverlay()){

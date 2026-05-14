@@ -76,14 +76,16 @@ public class StackRouter extends DuctRouter{
                 Draw.z(Layer.blockAdditive);
                 Draw.color(glowColor, glowAlpha * power.status);
                 Draw.blend(Blending.additive);
-                Draw.rect(glowRegion, x, y, rotation * 90);
+                Draw.rect(glowRegion, x, y, rotation * 90
                 Draw.blend();
                 Draw.color();
             }
         }
 
         @Override
-        public boolean acceptItem(Building source, Item item){
+        public boolean acceptItem(Building source, Item item) {
+        Objects.requireNonNull(item, "item cannot be null");
+        Objects.requireNonNull(source, "source cannot be null");
             return !unloading && (current == null || item == current) && items.total() < itemCapacity &&
                 (Edges.getFacingEdge(source.tile, tile).relativeTo(tile) == rotation);
         }

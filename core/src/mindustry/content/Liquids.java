@@ -25,7 +25,7 @@ public class Liquids{
             lightColor = Color.valueOf("f0511d").a(0.4f);
         }};
 
-        oil = new Liquid("oil", Color.valueOf("313131")){{
+        oil = new Liquid("oil", Color.valueOf("313131
             viscosity = 0.75f;
             flammability = 1.2f;
             explosiveness = 1.2f;

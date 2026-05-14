@@ -22,7 +22,8 @@ public class Prop extends Block{
     }
 
     @Override
-    public void drawBase(Tile tile){
+    public void drawBase(Tile tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         Draw.z(layer);
         Draw.rect(variants > 0 ? variantRegions[Mathf.randomSeed(tile.pos(), 0, Math.max(0, variantRegions.length - 1))] : region, tile.worldx(), tile.worldy());
     }

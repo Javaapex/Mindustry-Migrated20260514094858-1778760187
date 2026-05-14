@@ -16,7 +16,9 @@ public class RandomItemFilter extends GenerateFilter{
     }
 
     @Override
-    public void apply(Tiles tiles, GenerateInput in){
+    public void apply(Tiles tiles, GenerateInput in) {
+        Objects.requireNonNull(in, "in cannot be null");
+        Objects.requireNonNull(tiles, "tiles cannot be null");
         for(Tile tile : tiles){
             if(tile.block() instanceof StorageBlock && !(tile.block() instanceof CoreBlock)){
                 for(ItemStack stack : drops){

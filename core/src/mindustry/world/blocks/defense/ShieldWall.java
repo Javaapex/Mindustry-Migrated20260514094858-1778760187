@@ -112,13 +112,15 @@ public class ShieldWall extends Wall{
         }
 
         @Override
-        public void write(Writes write){
+        public void write(Writes write) {
+        Objects.requireNonNull(write, "write cannot be null");
             super.write(write);
             write.f(shield);
         }
 
         @Override
-        public void read(Reads read, byte revision){
+        public void read(Reads read, byte revision) {
+        Objects.requireNonNull(read, "read cannot be null");
             super.read(read, revision);
             shield = read.f();
             if(shield > 0) shieldRadius = 1f;

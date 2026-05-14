@@ -13,7 +13,8 @@ public abstract class Ability implements Cloneable{
     //the one and only data variable that is synced.
     public float data;
 
-    public void update(Unit unit){}
+    public void update(Unit unit) {
+        Objects.requireNonNull(unit, "unit cannot be null");}
 
     public void draw(Unit unit){}
 
@@ -21,9 +22,11 @@ public abstract class Ability implements Cloneable{
 
     public void created(Unit unit){}
 
-    public void init(UnitType type){}
+    public void init(UnitType type) {
+        Objects.requireNonNull(type, "type cannot be null");}
 
-    public void displayBars(Unit unit, Table bars){}
+    public void displayBars(Unit unit, Table bars) {
+        Objects.requireNonNull(bars, "bars cannot be null");}
 
     public void display(Table t){
         t.table(Styles.grayPanel, a -> {
@@ -41,7 +44,9 @@ public abstract class Ability implements Cloneable{
         }
     }
 
-    public String abilityStat(String stat, Object... values){
+    public String abilityStat(String stat, Object... values) {
+        Objects.requireNonNull(values, "values cannot be null");
+        Objects.requireNonNull(stat, "stat cannot be null");
         return Core.bundle.format("ability.stat." + stat, values);
     }
 
@@ -50,7 +55,7 @@ public abstract class Ability implements Cloneable{
             return (Ability)clone();
         }catch(CloneNotSupportedException e){
             //I am disgusted
-            throw new RuntimeException("java sucks", e);
+            throw new RuntimeException
         }
     }
 

@@ -31,7 +31,8 @@ public class PayloadAmmoTurret extends Turret{
     }
 
     /** Initializes accepted ammo map. Format: [block1, bullet1, block2, bullet2...] */
-    public void ammo(Object... objects){
+    public void ammo(Object... objects) {
+        Objects.requireNonNull(objects, "objects cannot be null");
         ammoTypes = ObjectMap.of(objects);
     }
 
@@ -59,7 +60,9 @@ public class PayloadAmmoTurret extends Turret{
     public void init(){
         consume(new ConsumePayloadFilter(i -> ammoTypes.containsKey(i)){
             @Override
-            public void build(Building build, Table table){
+            public void build(Building build, Table table) {
+        Objects.requireNonNull(table, "table cannot be null");
+        Objects.requireNonNull(build, "build cannot be null");
                 MultiReqImage image = new MultiReqImage();
 
                 for(var block : content.blocks()) displayContent(build, image, block);
@@ -81,7 +84,8 @@ public class PayloadAmmoTurret extends Turret{
             }
 
             @Override
-            public void display(Stats stats){
+            public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");
                 //don't display
             }
         });
@@ -100,11 +104,13 @@ public class PayloadAmmoTurret extends Turret{
                     return content;
                 }
             }
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         @Override
-        public boolean acceptPayload(Building source, Payload payload){
+        public boolean acceptPayload(Building source, Payload payload) {
+        Objects.requireNonNull(payload, "payload cannot be null");
+        Objects.requireNonNull(source, "source cannot be null");
             return payloads.total() < maxAmmo && ammoTypes.containsKey(payload.content());
         }
 
@@ -126,7 +132,7 @@ public class PayloadAmmoTurret extends Turret{
                     return ammoTypes.get(content);
                 }
             }
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         @Override
@@ -136,7 +142,7 @@ public class PayloadAmmoTurret extends Turret{
                     return ammoTypes.get(content);
                 }
             }
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         @Override
@@ -156,7 +162,8 @@ public class PayloadAmmoTurret extends Turret{
         }
 
         @Override
-        public void displayBars(Table bars){
+        public void displayBars(Table bars) {
+        Objects.requireNonNull(bars, "bars cannot be null");
             super.displayBars(bars);
 
             bars.add(new Bar("stat.ammo", Pal.ammo, () -> (float)totalAmmo / maxAmmo)).growX();
@@ -164,13 +171,15 @@ public class PayloadAmmoTurret extends Turret{
         }
 
         @Override
-        public void write(Writes write){
+        public void write(Writes write) {
+        Objects.requireNonNull(write, "write cannot be null");
             super.write(write);
             payloads.write(write);
         }
 
         @Override
-        public void read(Reads read, byte revision){
+        public void read(Reads read, byte revision) {
+        Objects.requireNonNull(read, "read cannot be null");
             super.read(read, revision);
             payloads.read(read);
             payloads.removeAll(u -> !ammoTypes.containsKey(u));

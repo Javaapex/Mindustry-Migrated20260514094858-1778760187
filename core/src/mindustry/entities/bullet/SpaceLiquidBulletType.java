@@ -24,7 +24,8 @@ public class SpaceLiquidBulletType extends BulletType{
     }
 
     @Override
-    public void draw(Bullet b){
+    public void draw(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.draw(b);
 
         if(!(b.data instanceof Liquid liquid)) return;

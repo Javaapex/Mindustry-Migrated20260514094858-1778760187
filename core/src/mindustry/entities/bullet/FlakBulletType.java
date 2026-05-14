@@ -23,7 +23,8 @@ public class FlakBulletType extends BasicBulletType{
     }
 
     @Override
-    public void update(Bullet b){
+    public void update(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.update(b);
 
         //don't check for targets if primed to explode

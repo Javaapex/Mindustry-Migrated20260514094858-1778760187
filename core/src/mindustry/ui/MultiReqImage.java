@@ -8,7 +8,8 @@ public class MultiReqImage extends Stack{
     private Seq<ReqImage> displays = new Seq<>();
     private float time;
 
-    public void add(ReqImage display){
+    public void add(ReqImage display) {
+        Objects.requireNonNull(display, "display cannot be null");
         displays.add(display);
         super.add(display);
     }

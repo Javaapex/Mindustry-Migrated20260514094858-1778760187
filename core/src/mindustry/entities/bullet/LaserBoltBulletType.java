@@ -25,7 +25,8 @@ public class LaserBoltBulletType extends BasicBulletType{
     }
 
     @Override
-    public void draw(Bullet b){
+    public void draw(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.draw(b);
         Draw.color(backColor);
         Lines.stroke(width);

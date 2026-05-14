@@ -27,7 +27,7 @@ abstract class BlockUnitComp implements Unitc{
     @Override
     public void add(){
         if(tile == null){
-            throw new RuntimeException("Do not add BlockUnit entities to the game, they will simply crash. Internal use only.");
+            throw new RuntimeException
         }
     }
 
@@ -76,7 +76,8 @@ abstract class BlockUnitComp implements Unitc{
     }
 
     @Replace
-    public void team(Team team){
+    public void team(Team team) {
+        Objects.requireNonNull(team, "team cannot be null");
         if(tile != null && this.team != team){
             this.team = team;
             if(tile.team != team){

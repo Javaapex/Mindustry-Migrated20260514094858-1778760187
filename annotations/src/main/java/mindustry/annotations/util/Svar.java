@@ -19,7 +19,8 @@ public class Svar extends Selement<VariableElement>{
         return new Stype((TypeElement)up());
     }
 
-    public boolean isAny(Modifier... mods){
+    public boolean isAny(Modifier... mods) {
+        Objects.requireNonNull(mods, "mods cannot be null");
         for(Modifier m : mods){
             if(is(m)) return true;
         }

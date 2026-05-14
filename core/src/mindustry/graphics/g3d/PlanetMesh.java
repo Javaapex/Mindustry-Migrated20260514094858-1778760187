@@ -20,12 +20,15 @@ public abstract class PlanetMesh implements GenericMesh{
     public PlanetMesh(){}
 
     /** Should be overridden to set up any shader parameters such as planet position, normals, etc. */
-    public void preRender(PlanetParams params){
+    public void preRender(PlanetParams params) {
+        Objects.requireNonNull(params, "params cannot be null");
 
     }
 
     @Override
-    public void render(PlanetParams params, Mat3D projection, Mat3D transform){
+    public void render(PlanetParams params, Mat3D projection, Mat3D transform) {
+        Objects.requireNonNull(transform, "transform cannot be null");
+        Objects.requireNonNull(projection, "projection cannot be null");
         if(mesh.isDisposed()) return;
 
         preRender(params);

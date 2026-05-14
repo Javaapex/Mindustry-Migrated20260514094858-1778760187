@@ -7,7 +7,7 @@ import mindustry.world.*;
 import static mindustry.maps.filters.FilterOption.*;
 
 public class NoiseFilter extends GenerateFilter{
-    public float scl = 40, threshold = 0.5f, octaves = 3f, falloff = 0.5f, tilt = 0f;
+    public float scl = 40
     public Block floor = Blocks.stone, block = Blocks.stoneWall, target = Blocks.air;
 
     @Override
@@ -30,7 +30,8 @@ public class NoiseFilter extends GenerateFilter{
     }
 
     @Override
-    public void apply(GenerateInput in){
+    public void apply(GenerateInput in) {
+        Objects.requireNonNull(in, "in cannot be null");
         float noise = noise(in.x, in.y + in.x * tilt, scl, 1f, octaves, falloff);
 
         if(noise > threshold && (target == Blocks.air || in.floor == target || in.block == target)){

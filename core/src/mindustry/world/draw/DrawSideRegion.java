@@ -11,13 +11,17 @@ public class DrawSideRegion extends DrawBlock{
     public TextureRegion top1, top2;
 
     @Override
-    public void draw(Building build){
+    public void draw(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         Draw.rect(build.rotation > 1 ? top2 : top1, build.x, build.y, build.rotdeg());
     }
 
     @Override
-    public void drawPlan(Block block, BuildPlan plan, Eachable<BuildPlan> list){
-        Draw.rect(plan.rotation > 1 ? top2 : top1, plan.drawx(), plan.drawy(), plan.rotation * 90);
+    public void drawPlan(Block block, BuildPlan plan, Eachable<BuildPlan> list) {
+        Objects.requireNonNull(list, "list cannot be null");
+        Objects.requireNonNull(plan, "plan cannot be null");
+        Objects.requireNonNull(block, "block cannot be null");
+        Draw.rect(plan.rotation > 1 ? top2 : top1, plan.drawx(), plan.drawy(), plan.rotation * 90
     }
 
     @Override

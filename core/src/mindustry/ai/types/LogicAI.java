@@ -121,12 +121,14 @@ public class LogicAI extends AIController{
         }
     }
 
-    public boolean checkTargetTimer(Object radar){
+    public boolean checkTargetTimer(Object radar) {
+        Objects.requireNonNull(radar, "radar cannot be null");
         return radars.add(radar);
     }
 
     @Override
-    public boolean checkTarget(Teamc target, float x, float y, float range){
+    public boolean checkTarget(Teamc target, float x, float y, float range) {
+        Objects.requireNonNull(target, "target cannot be null");
         return false;
     }
 

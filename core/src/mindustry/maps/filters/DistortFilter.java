@@ -5,7 +5,7 @@ import mindustry.maps.filters.FilterOption.*;
 import mindustry.world.*;
 
 public class DistortFilter extends GenerateFilter{
-    public float scl = 40, mag = 5;
+    public float scl = 40
 
     @Override
     public FilterOption[] options(){
@@ -26,7 +26,8 @@ public class DistortFilter extends GenerateFilter{
     }
 
     @Override
-    public void apply(GenerateInput in){
+    public void apply(GenerateInput in) {
+        Objects.requireNonNull(in, "in cannot be null");
         Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);
 
         in.floor = tile.floor();

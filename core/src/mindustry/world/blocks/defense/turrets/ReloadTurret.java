@@ -32,7 +32,7 @@ public class ReloadTurret extends BaseTurret{
                 coolant.update(this);
                 reloadCounter += amount * edelta() * capacity * coolantMultiplier * ammoReloadMultiplier();
 
-                if(Mathf.chance(0.06 * amount)){
+                if(Mathf.chance(0.06
                     coolEffect.at(x + Mathf.range(size * tilesize / 2f), y + Mathf.range(size * tilesize / 2f));
                 }
             }

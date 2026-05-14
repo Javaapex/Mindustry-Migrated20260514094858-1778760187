@@ -15,7 +15,7 @@ import static mindustry.Vars.*;
 
 public class StatusFieldAbility extends Ability{
     public StatusEffect effect;
-    public float duration = 60, reload = 100, range = 20;
+    public float duration = 60
     public boolean onShoot = false;
     public Effect applyEffect = Fx.none;
     public Effect activeEffect = Fx.overdriveWave;
@@ -35,7 +35,8 @@ public class StatusFieldAbility extends Ability{
     }
 
     @Override
-    public void addStats(Table t){
+    public void addStats(Table t) {
+        Objects.requireNonNull(t, "t cannot be null");
         super.addStats(t);
         t.add(Core.bundle.format("bullet.range", Strings.autoFixed(range / tilesize, 2)));
         t.row();
@@ -45,7 +46,8 @@ public class StatusFieldAbility extends Ability{
     }
 
     @Override
-    public void update(Unit unit){
+    public void update(Unit unit) {
+        Objects.requireNonNull(unit, "unit cannot be null");
         timer += Time.delta;
 
         if(timer >= reload && (!onShoot || unit.isShooting)){

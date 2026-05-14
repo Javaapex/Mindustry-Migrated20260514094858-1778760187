@@ -19,8 +19,9 @@ public class TeamEntry extends UnlockableContent{
     }
 
     @Override
-    public void displayExtra(Table table){
-        table.add("@team." + name + ".log").pad(6).padTop(20).width(400f).wrap().fillX();
+    public void displayExtra(Table table) {
+        Objects.requireNonNull(table, "table cannot be null");
+        table.add("@team." + name + ".log").pad(6).padTop(20
     }
 
     @Override

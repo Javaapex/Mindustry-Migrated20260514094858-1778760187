@@ -22,7 +22,9 @@ public class RemoveWall extends Block{
     }
 
     @Override
-    public void drawPlan(BuildPlan plan, Eachable<BuildPlan> list, boolean valid, float alpha){
+    public void drawPlan(BuildPlan plan, Eachable<BuildPlan> list, boolean valid, float alpha) {
+        Objects.requireNonNull(list, "list cannot be null");
+        Objects.requireNonNull(plan, "plan cannot be null");
         Draw.reset();
         Draw.alpha(alpha * (valid ? 1f : 0.2f));
         float prevScale = Draw.scl;
@@ -33,17 +35,22 @@ public class RemoveWall extends Block{
     }
 
     @Override
-    public boolean canPlaceOn(Tile tile, Team team, int rotation){
+    public boolean canPlaceOn(Tile tile, Team team, int rotation) {
+        Objects.requireNonNull(team, "team cannot be null");
+        Objects.requireNonNull(tile, "tile cannot be null");
         return tile.block() != Blocks.air;
     }
 
     @Override
-    public boolean canReplace(Block other){
+    public boolean canReplace(Block other) {
+        Objects.requireNonNull(other, "other cannot be null");
         return other != Blocks.air && !other.synthetic();
     }
 
     @Override
-    public void placeEnded(Tile tile, @Nullable Unit builder, int rotation, Object config){
+    public void placeEnded(Tile tile, @Nullable Unit builder, int rotation, Object config) {
+        Objects.requireNonNull(config, "config cannot be null");
+        Objects.requireNonNull(builder, "builder cannot be null");
         tile.setBlock(Blocks.air);
         if(tile.overlay().wallOre){
             tile.setOverlay(Blocks.air);

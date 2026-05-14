@@ -49,7 +49,8 @@ public class ContinuousBulletType extends BulletType{
     }
 
     @Override
-    public void init(){
+    public void init(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.init();
 
         drawSize = Math.max(drawSize, length*2f);

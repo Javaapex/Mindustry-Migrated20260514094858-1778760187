@@ -6,6 +6,6 @@ import mindustry.io.*;
 public class Save11 extends SaveVersion{
 
     public Save11(){
-        super(11);
+        super(11
     }
 }

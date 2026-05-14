@@ -66,11 +66,13 @@ public class CubemapMesh implements Disposable{
         shader = new Shader(Core.files.internal("shaders/cubemap.vert"), Core.files.internal("shaders/cubemap.frag"));
     }
 
-    public void setCubemap(Cubemap map){
+    public void setCubemap(Cubemap map) {
+        Objects.requireNonNull(map, "map cannot be null");
         this.map = map;
     }
 
-    public void render(Mat3D projection){
+    public void render(Mat3D projection) {
+        Objects.requireNonNull(projection, "projection cannot be null");
         map.bind();
         shader.bind();
         shader.setUniformi("u_cubemap", 0);

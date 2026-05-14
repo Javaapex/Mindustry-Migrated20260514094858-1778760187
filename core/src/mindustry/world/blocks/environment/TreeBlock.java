@@ -14,12 +14,13 @@ public class TreeBlock extends Block{
     public TreeBlock(String name){
         super(name);
         solid = true;
-        clipSize = 90;
+        clipSize = 90
         customShadow = true;
     }
 
     @Override
-    public void drawBase(Tile tile){
+    public void drawBase(Tile tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
 
         float
         x = tile.worldx(), y = tile.worldy(),
@@ -38,7 +39,7 @@ public class TreeBlock extends Block{
         
         Draw.z(Layer.power + 1);
         Draw.rectv(reg, x, y, w, h, rot, vec -> vec.add(
-        Mathf.sin(vec.y*3 + Time.time, scl, mag) + Mathf.sin(vec.x*3 - Time.time, 70, 0.8f),
+        Mathf.sin(vec.y*3 + Time.time, scl, mag) + Mathf.sin(vec.x*3 - Time.time, 70
         Mathf.cos(vec.x*3 + Time.time + 8, scl + 6f, mag * 1.1f) + Mathf.sin(vec.y*3 - Time.time, 50, 0.2f)
         ));
     }

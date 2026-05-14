@@ -31,7 +31,8 @@ public class ContentInfoDialog extends BaseDialog{
         });
     }
 
-    public void show(UnlockableContent content){
+    public void show(UnlockableContent content) {
+        Objects.requireNonNull(content, "content cannot be null");
         cont.clear();
 
         Table table = new Table();

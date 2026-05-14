@@ -12,7 +12,8 @@ public class LegacyBlock extends Block{
     }
 
     /** Removes this block from the world, or replaces it with something else. */
-    public void removeSelf(Tile tile){
+    public void removeSelf(Tile tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         tile.remove();
     }
 }

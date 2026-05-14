@@ -12,7 +12,7 @@ import mindustry.gen.*;
 import static mindustry.Vars.*;
 
 public class RepairFieldAbility extends Ability{
-    public float amount = 1, reload = 100, range = 60, healPercent = 0f;
+    public float amount = 1, reload = 100, range = 60
     public Effect healEffect = Fx.heal;
     public Effect activeEffect = Fx.healWaveDynamic;
     public Sound sound = Sounds.healWave;
@@ -39,7 +39,8 @@ public class RepairFieldAbility extends Ability{
     }
 
     @Override
-    public void addStats(Table t){
+    public void addStats(Table t) {
+        Objects.requireNonNull(t, "t cannot be null");
         super.addStats(t);
         t.add(Core.bundle.format("bullet.range", Strings.autoFixed(range / tilesize, 2)));
         t.row();
@@ -60,7 +61,8 @@ public class RepairFieldAbility extends Ability{
     }
 
     @Override
-    public void update(Unit unit){
+    public void update(Unit unit) {
+        Objects.requireNonNull(unit, "unit cannot be null");
         timer += Time.delta;
 
         if(timer >= reload){

@@ -35,13 +35,16 @@ public class PowerDiode extends Block{
     }
 
     @Override
-    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list){
+    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list) {
+        Objects.requireNonNull(list, "list cannot be null");
+        Objects.requireNonNull(plan, "plan cannot be null");
         Draw.rect(fullIcon, plan.drawx(), plan.drawy());
-        Draw.rect(arrow, plan.drawx(), plan.drawy(), !rotate ? 0 : plan.rotation * 90);
+        Draw.rect(arrow, plan.drawx(), plan.drawy(), !rotate ? 0 : plan.rotation * 90
     }
 
     // battery % of the graph on either side, defaults to zero
-    public float bar(Building tile){
+    public float bar(Building tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         return (tile != null && tile.block.hasPower) ? tile.power.graph.getLastPowerStored() / tile.power.graph.getTotalBatteryCapacity() : 0f;
     }
 

@@ -19,7 +19,8 @@ public class InterceptorBulletType extends BasicBulletType{
     }
 
     @Override
-    public void update(Bullet b){
+    public void update(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.update(b);
 
         if(b.data instanceof Bullet other){

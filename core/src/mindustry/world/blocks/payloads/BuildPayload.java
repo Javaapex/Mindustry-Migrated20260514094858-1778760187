@@ -29,7 +29,8 @@ public class BuildPayload implements Payload{
         return build.block;
     }
 
-    public void place(Tile tile){
+    public void place(Tile tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         place(tile, 0);
     }
 
@@ -39,7 +40,8 @@ public class BuildPayload implements Payload{
     }
 
     @Override
-    public boolean contentEquals(Payload other){
+    public boolean contentEquals(Payload other) {
+        Objects.requireNonNull(other, "other cannot be null");
         return other instanceof BuildPayload bp && bp.block() == build.block;
     }
 
@@ -49,7 +51,9 @@ public class BuildPayload implements Payload{
     }
 
     @Override
-    public void update(@Nullable Unit unitHolder, @Nullable Building buildingHolder){
+    public void update(@Nullable Unit unitHolder, @Nullable Building buildingHolder) {
+        Objects.requireNonNull(buildingHolder, "buildingHolder cannot be null");
+        Objects.requireNonNull(unitHolder, "unitHolder cannot be null");
         if(unitHolder != null && (!build.block.updateInUnits || (!state.rules.unitPayloadUpdate && !build.block.alwaysUpdateInUnits))) return;
 
         build.tile = emptyTile;
@@ -93,7 +97,8 @@ public class BuildPayload implements Payload{
     }
 
     @Override
-    public void write(Writes write){
+    public void write(Writes write) {
+        Objects.requireNonNull(write, "write cannot be null");
         write.b(payloadBlock);
         write.s(build.block.id);
         write.b(build.version());

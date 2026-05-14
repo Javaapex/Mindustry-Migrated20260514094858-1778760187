@@ -35,7 +35,7 @@ public class DiscordDialog extends Dialog{
             t.add("@discord").color(Pal.accent).growX().padLeft(10f);
         }).size(520f, h).pad(10f);
 
-        buttons.defaults().size(170f, 50);
+        buttons.defaults().size(170f, 50
 
         buttons.button("@back", Icon.left, this::hide);
         buttons.button("@copylink", Icon.copy, () -> {

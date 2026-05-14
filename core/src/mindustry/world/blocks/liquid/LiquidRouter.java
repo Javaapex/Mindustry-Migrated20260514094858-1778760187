@@ -38,7 +38,9 @@ public class LiquidRouter extends LiquidBlock{
         }
 
         @Override
-        public boolean acceptLiquid(Building source, Liquid liquid){
+        public boolean acceptLiquid(Building source, Liquid liquid) {
+        Objects.requireNonNull(liquid, "liquid cannot be null");
+        Objects.requireNonNull(source, "source cannot be null");
             return (liquids.current() == liquid || liquids.currentAmount() < 0.2f);
         }
     }

@@ -6,7 +6,8 @@ import arc.util.io.*;
 public abstract class BlockModule{
     public abstract void write(Writes write);
 
-    public void read(Reads read, boolean legacy){
+    public void read(Reads read, boolean legacy) {
+        Objects.requireNonNull(read, "read cannot be null");
         read(read);
     }
 

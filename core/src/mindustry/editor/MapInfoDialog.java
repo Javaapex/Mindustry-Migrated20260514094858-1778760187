@@ -37,11 +37,11 @@ public class MapInfoDialog extends BaseDialog{
 
         cont.pane(t -> {
             t.add("@editor.mapname").padRight(8).left();
-            t.defaults().padTop(15);
+            t.defaults().padTop(15
 
             TextField name = t.field(tags.get("name", ""), text -> {
                 tags.put("name", text);
-            }).size(400, 55f).maxTextLength(50).get();
+            }).size(400
             name.setMessageText("@unknown");
 
             t.row();

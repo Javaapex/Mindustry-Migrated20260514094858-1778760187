@@ -40,7 +40,8 @@ public class GameOverDialog extends BaseDialog{
         Events.on(ResetEvent.class, e -> hide());
     }
 
-    public void show(Team winner){
+    public void show(Team winner) {
+        Objects.requireNonNull(winner, "winner cannot be null");
         this.winner = winner;
         state.afterGameOver = true;
         show();
@@ -90,8 +91,8 @@ public class GameOverDialog extends BaseDialog{
                         pt.add(new FLabel("[accent]" + control.saves.getCurrent().getPlayTime())).right().pad(5);
                     }).growX();
                 }
-            }).grow().pad(12).top();
-        }).center().minWidth(370).maxSize(600, 550).grow();
+            }).grow().pad(12
+        }).center().minWidth(370
 
         if(state.isCampaign() && net.client()){
             cont.row();

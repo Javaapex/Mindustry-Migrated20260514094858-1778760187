@@ -44,7 +44,10 @@ public class IOSLauncher extends IOSApplication.Delegate{
         return new IOSApplication(new ClientLauncher(){
 
             @Override
-            public void showFileChooser(boolean open, String titleIgn, String extension, Cons<Fi> cons){
+            public void showFileChooser(boolean open, String titleIgn, String extension, Cons<Fi> cons) {
+        Objects.requireNonNull(cons, "cons cannot be null");
+        Objects.requireNonNull(extension, "extension cannot be null");
+        Objects.requireNonNull(titleIgn, "titleIgn cannot be null");
                 if(!open){ //when exporting, just share it.
                     //ask for export name
                     Core.input.getTextInput(new TextInput(){{
@@ -75,7 +78,9 @@ public class IOSLauncher extends IOSApplication.Delegate{
 
                 class ChooserDelegate extends NSObject implements UIDocumentBrowserViewControllerDelegate{
                     @Override
-                    public void didPickDocumentURLs(UIDocumentBrowserViewController controller, NSArray<NSURL> documentURLs){
+                    public void didPickDocumentURLs(UIDocumentBrowserViewController controller, NSArray<NSURL> documentURLs) {
+        Objects.requireNonNull(documentURLs, "documentURLs cannot be null");
+        Objects.requireNonNull(controller, "controller cannot be null");
                     }
 
                     @Override
@@ -110,25 +115,30 @@ public class IOSLauncher extends IOSApplication.Delegate{
                     }
 
                     @Override
-                    public void didRequestDocumentCreationWithHandler(UIDocumentBrowserViewController controller, VoidBlock2<NSURL, UIDocumentBrowserImportMode> importHandler){
+                    public void didRequestDocumentCreationWithHandler(UIDocumentBrowserViewController controller, VoidBlock2<NSURL, UIDocumentBrowserImportMode> importHandler) {
+        Objects.requireNonNull(importHandler, "importHandler cannot be null");
 
                     }
 
                     @Override
-                    public void didImportDocument(UIDocumentBrowserViewController controller, NSURL sourceURL, NSURL destinationURL){
+                    public void didImportDocument(UIDocumentBrowserViewController controller, NSURL sourceURL, NSURL destinationURL) {
+        Objects.requireNonNull(destinationURL, "destinationURL cannot be null");
+        Objects.requireNonNull(sourceURL, "sourceURL cannot be null");
                     }
 
                     @Override
-                    public void failedToImportDocument(UIDocumentBrowserViewController controller, NSURL documentURL, NSError error){
+                    public void failedToImportDocument(UIDocumentBrowserViewController controller, NSURL documentURL, NSError error) {
+        Objects.requireNonNull(error, "error cannot be null");
                     }
 
                     @Override
                     public NSArray<UIActivity> applicationActivities(UIDocumentBrowserViewController controller, NSArray<NSURL> documentURLs){
-                        return null;
+                        return null; // TODO: Consider returning Optional.empty() instead
                     }
 
                     @Override
-                    public void willPresentActivityViewController(UIDocumentBrowserViewController controller, UIActivityViewController activityViewController){
+                    public void willPresentActivityViewController(UIDocumentBrowserViewController controller, UIActivityViewController activityViewController) {
+        Objects.requireNonNull(activityViewController, "activityViewController cannot be null");
 
                     }
                 }
@@ -139,7 +149,8 @@ public class IOSLauncher extends IOSApplication.Delegate{
             }
 
             @Override
-            public void showMultiFileChooser(Cons<Fi> cons, String... extensions){
+            public void showMultiFileChooser(Cons<Fi> cons, String... extensions) {
+        Objects.requireNonNull(extensions, "extensions cannot be null");
                 showFileChooser(true, extensions[0], cons);
             }
 
@@ -152,7 +163,8 @@ public class IOSLauncher extends IOSApplication.Delegate{
             }
 
             @Override
-            public void shareFile(Fi file){
+            public void shareFile(Fi file) {
+        Objects.requireNonNull(file, "file cannot be null");
                 try{
                     Log.info("Attempting to share file " + file);
                     List<Object> list = new ArrayList<>();
@@ -194,13 +206,17 @@ public class IOSLauncher extends IOSApplication.Delegate{
     }
 
     @Override
-    public UIInterfaceOrientationMask getSupportedInterfaceOrientations(UIApplication application, UIWindow window){
+    public UIInterfaceOrientationMask getSupportedInterfaceOrientations(UIApplication application, UIWindow window) {
+        Objects.requireNonNull(window, "window cannot be null");
+        Objects.requireNonNull(application, "application cannot be null");
         return forced ? UIInterfaceOrientationMask.Landscape : UIInterfaceOrientationMask.All;
     }
 
 
     @Override
-    public boolean openURL(UIApplication app, NSURL url, UIApplicationOpenURLOptions options){
+    public boolean openURL(UIApplication app, NSURL url, UIApplicationOpenURLOptions options) {
+        Objects.requireNonNull(options, "options cannot be null");
+        Objects.requireNonNull(url, "url cannot be null");
         openURL(url);
         return false;
     }

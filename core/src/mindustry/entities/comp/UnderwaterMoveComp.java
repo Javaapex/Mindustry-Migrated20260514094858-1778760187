@@ -32,7 +32,8 @@ abstract class UnderwaterMoveComp implements WaterMovec{
     }
 
     @Override
-    public boolean targetable(Team targeter){
+    public boolean targetable(Team targeter) {
+        Objects.requireNonNull(targeter, "targeter cannot be null");
         return false && type.targetable(self(), targeter);
     }
 }

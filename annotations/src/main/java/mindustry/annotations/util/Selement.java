@@ -71,7 +71,7 @@ public class Selement<T extends Element>{
             Compound compound = (Compound)m.invoke(e, annotation);
             return compound == null ? null : AnnotationProxyMaker.generateAnnotation(compound, annotation);
         }catch(Exception e){
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -110,7 +110,8 @@ public class Selement<T extends Element>{
     }
 
     @Override
-    public boolean equals(Object o){
+    public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         return o != null && o.getClass() == getClass() && e.equals(((Selement)o).e);
     }
 }

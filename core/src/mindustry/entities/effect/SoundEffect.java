@@ -38,7 +38,9 @@ public class SoundEffect extends Effect{
     }
 
     @Override
-    public void create(float x, float y, float rotation, Color color, Object data){
+    public void create(float x, float y, float rotation, Color color, Object data) {
+        Objects.requireNonNull(data, "data cannot be null");
+        Objects.requireNonNull(color, "color cannot be null");
         if(!shouldCreate()) return;
 
         if(startDelay > 0){

@@ -28,7 +28,9 @@ public class BuildWeapon extends Weapon{
     }
 
     @Override
-    public void update(Unit unit, WeaponMount mount){
+    public void update(Unit unit, WeaponMount mount) {
+        Objects.requireNonNull(mount, "mount cannot be null");
+        Objects.requireNonNull(unit, "unit cannot be null");
         mount.shoot = false;
         mount.rotate = true;
 
@@ -38,7 +40,7 @@ public class BuildWeapon extends Weapon{
             mount.aimY = unit.buildPlan().drawy();
         }else{
             //aim for front
-            float weaponRotation = unit.rotation - 90 + baseRotation;
+            float weaponRotation = unit.rotation - 90
             mount.aimX = unit.x + Angles.trnsx(unit.rotation - 90, x, y) + Angles.trnsx(weaponRotation, this.shootX, this.shootY);
             mount.aimY = unit.y + Angles.trnsy(unit.rotation - 90, x, y) + Angles.trnsy(weaponRotation, this.shootX, this.shootY);
         }

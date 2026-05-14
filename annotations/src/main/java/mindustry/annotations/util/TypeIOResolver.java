@@ -60,7 +60,9 @@ public class TypeIOResolver{
             this.netReaders = netReaders;
         }
 
-        public String getNetWriter(String type, String fallback){
+        public String getNetWriter(String type, String fallback) {
+        Objects.requireNonNull(fallback, "fallback cannot be null");
+        Objects.requireNonNull(type, "type cannot be null");
             return netWriters.get(type, writers.get(type, fallback));
         }
 

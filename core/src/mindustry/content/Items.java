@@ -39,7 +39,7 @@ public class Items{
             alwaysUnlocked = true;
         }};
 
-        coal = new Item("coal", Color.valueOf("272727")){{
+        coal = new Item("coal", Color.valueOf("272727
             explosiveness = 0.2f;
             flammability = 1f;
             hardness = 2;
@@ -59,7 +59,7 @@ public class Items{
             healthScaling = 0.2f;
         }};
 
-        scrap = new Item("scrap", Color.valueOf("777777")){{
+        scrap = new Item("scrap", Color.valueOf("777777
             cost = 0.5f;
         }};
 

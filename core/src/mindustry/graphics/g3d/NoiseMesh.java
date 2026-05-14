@@ -13,12 +13,14 @@ public class NoiseMesh extends HexMesh{
         this.shader = Shaders.planet;
         this.mesh = MeshBuilder.buildHex(new HexMesher(){
             @Override
-            public float getHeight(Vec3 position){
+            public float getHeight(Vec3 position) {
+        Objects.requireNonNull(position, "position cannot be null");
                 return Simplex.noise3d(7 + seed, octaves, persistence, scale, 5f + position.x, 5f + position.y, 5f + position.z) * mag;
             }
 
             @Override
-            public void getColor(Vec3 position, Color out){
+            public void getColor(Vec3 position, Color out) {
+        Objects.requireNonNull(out, "out cannot be null");
                 out.set(color);
             }
         }, divisions, radius, 0.2f);

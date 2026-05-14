@@ -15,9 +15,11 @@ public class Thruster extends Wall{
     }
 
     @Override
-    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list){
+    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list) {
+        Objects.requireNonNull(list, "list cannot be null");
+        Objects.requireNonNull(plan, "plan cannot be null");
         Draw.rect(region, plan.drawx(), plan.drawy());
-        Draw.rect(topRegion, plan.drawx(), plan.drawy(), plan.rotation * 90);
+        Draw.rect(topRegion, plan.drawx(), plan.drawy(), plan.rotation * 90
     }
 
     @Override

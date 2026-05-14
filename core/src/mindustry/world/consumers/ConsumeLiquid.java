@@ -23,13 +23,16 @@ public class ConsumeLiquid extends ConsumeLiquidBase{
     }
 
     @Override
-    public void apply(Block block){
+    public void apply(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");
         super.apply(block);
         block.liquidFilter[liquid.id] = true;
     }
 
     @Override
-    public void build(Building build, Table table){
+    public void build(Building build, Table table) {
+        Objects.requireNonNull(table, "table cannot be null");
+        Objects.requireNonNull(build, "build cannot be null");
         table.add(new ReqImage(liquid.uiIcon, () -> build.liquids.get(liquid) > 0)).size(iconMed).top().left();
     }
 
@@ -47,12 +50,14 @@ public class ConsumeLiquid extends ConsumeLiquidBase{
     }
 
     @Override
-    public void display(Stats stats){
+    public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");
         stats.add(booster ? Stat.booster : Stat.input, liquid, amount * 60f, true);
     }
 
     @Override
-    public boolean consumes(Liquid liquid){
+    public boolean consumes(Liquid liquid) {
+        Objects.requireNonNull(liquid, "liquid cannot be null");
         return liquid == this.liquid;
     }
 }

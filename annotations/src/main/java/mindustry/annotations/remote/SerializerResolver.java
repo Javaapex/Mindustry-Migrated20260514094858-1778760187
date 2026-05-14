@@ -13,7 +13,7 @@ public class SerializerResolver{
             isEntity(mirror)){
             return write ? "mindustry.io.TypeIO.writeEntity" : "mindustry.io.TypeIO.readEntity";
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     private static boolean isEntity(TypeMirror mirror){

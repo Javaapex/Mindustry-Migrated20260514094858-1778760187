@@ -18,7 +18,8 @@ public class ConsumeItemEfficiency extends ConsumeItemFilter{
     }
 
     @Override
-    public void display(Stats stats){
+    public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");
         stats.add(booster ? Stat.booster : Stat.input, StatValues.itemEffMultiplier(this::itemEfficiencyMultiplier, stats.timePeriod, filter, itemDurationMultipliers));
     }
 }

@@ -14,7 +14,9 @@ public class OverlayFloor extends Floor{
     }
 
     @Override
-    public boolean canPlaceOn(Tile tile, Team team, int rotation){
+    public boolean canPlaceOn(Tile tile, Team team, int rotation) {
+        Objects.requireNonNull(team, "team cannot be null");
+        Objects.requireNonNull(tile, "tile cannot be null");
         return !wallOre || tile.block().solid;
     }
 

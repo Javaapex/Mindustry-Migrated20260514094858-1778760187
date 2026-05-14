@@ -14,21 +14,26 @@ public class DrawBlockParts extends DrawBlock{
     public TextureRegion preview;
 
     @Override
-    public void getRegionsToOutline(Block block, Seq<TextureRegion> out){
+    public void getRegionsToOutline(Block block, Seq<TextureRegion> out) {
+        Objects.requireNonNull(out, "out cannot be null");
+        Objects.requireNonNull(block, "block cannot be null");
         for(var part : parts){
             part.getOutlines(out);
         }
     }
 
     @Override
-    public void drawPlan(Block block, BuildPlan plan, Eachable<BuildPlan> list){
+    public void drawPlan(Block block, BuildPlan plan, Eachable<BuildPlan> list) {
+        Objects.requireNonNull(list, "list cannot be null");
+        Objects.requireNonNull(plan, "plan cannot be null");
         if(preview.found()){
             Draw.rect(preview, plan.drawx(), plan.drawy(), block.rotate ? plan.rotation * 90f - 90f : 0f);
         }
     }
 
     @Override
-    public void draw(Building build){
+    public void draw(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         if(parts.size > 0){
             float progress = build.progress();
 

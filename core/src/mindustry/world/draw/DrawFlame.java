@@ -24,14 +24,16 @@ public class DrawFlame extends DrawBlock{
     }
 
     @Override
-    public void load(Block block){
+    public void load(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");
         block.emitLight = true;
         top = Core.atlas.find(block.name + "-top");
         block.lightClipSize = Math.max(block.lightClipSize, (lightRadius + lightSinMag) * 2f * block.size);
     }
 
     @Override
-    public void draw(Building build){
+    public void draw(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         if(build.warmup() > 0f && flameColor.a > 0.001f){
             float g = 0.3f;
             float r = 0.06f;

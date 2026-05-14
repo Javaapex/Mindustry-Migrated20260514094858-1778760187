@@ -27,7 +27,7 @@ public class ArtilleryBulletType extends BasicBulletType{
         //for trail:
 
         /*
-        trailLength = 27;
+        trailLength = 27
         trailWidth = 3.5f;
         trailEffect = Fx.none;
         trailColor = Pal.bulletYellowBack;
@@ -48,7 +48,8 @@ public class ArtilleryBulletType extends BasicBulletType{
     }
 
     @Override
-    public void update(Bullet b){
+    public void update(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.update(b);
 
         if(b.timer(0, (3 + b.fslope() * 2f) * trailMult)){

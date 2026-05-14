@@ -11,7 +11,8 @@ public class FadeInFragment{
     private static final float duration = 40f;
     float time = 0f;
 
-    public void build(Group parent){
+    public void build(Group parent) {
+        Objects.requireNonNull(parent, "parent cannot be null");
         parent.addChild(new Element(){
             {
                 setFillParent(true);

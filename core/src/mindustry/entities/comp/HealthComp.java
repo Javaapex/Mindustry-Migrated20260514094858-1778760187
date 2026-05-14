@@ -93,7 +93,7 @@ abstract class HealthComp implements Entityc, Posc{
     }
 
     void damageContinuousPierce(float amount){
-        damagePierce(amount * Time.delta, hitTime <= -20 + hitDuration);
+        damagePierce(amount * Time.delta, hitTime <= -20
     }
 
     void damageContinuousArmorMult(float amount, float armorMult){

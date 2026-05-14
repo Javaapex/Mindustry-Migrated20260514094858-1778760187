@@ -40,7 +40,9 @@ public class PointDefenseWeapon extends Weapon{
     }
 
     @Override
-    public void addStats(UnitType u, Table t){
+    public void addStats(UnitType u, Table t) {
+        Objects.requireNonNull(t, "t cannot be null");
+        Objects.requireNonNull(u, "u cannot be null");
         t.add(Core.bundle.format("weapon.pointdefense"));
         super.addStats(u, t);
     }

@@ -32,7 +32,8 @@ public class FireBulletType extends BulletType{
     public FireBulletType(){}
 
     @Override
-    public void init(Bullet b){
+    public void init(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.init(b);
 
         b.vel.setLength(Mathf.random(velMin, velMax));

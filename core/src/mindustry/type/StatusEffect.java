@@ -78,7 +78,8 @@ public class StatusEffect extends UnlockableContent{
     }
 
     @Override
-    public void init(){
+    public void init(Runnable run) {
+        Objects.requireNonNull(run, "run cannot be null");
         super.init();
         if(initblock != null){
             initblock.run();
@@ -142,7 +143,9 @@ public class StatusEffect extends UnlockableContent{
     }
 
     /** Runs every tick on the affected unit while time is greater than 0. */
-    public void update(Unit unit, StatusEntry entry){
+    public void update(Unit unit, StatusEntry entry) {
+        Objects.requireNonNull(entry, "entry cannot be null");
+        Objects.requireNonNull(unit, "unit cannot be null");
         if(damage > 0){
             unit.damageContinuousPierce(damage);
         }else if(damage < 0){ //heal unit
@@ -172,7 +175,9 @@ public class StatusEffect extends UnlockableContent{
 
     }
 
-    public void trans(StatusEffect effect, TransitionHandler handler){
+    public void trans(StatusEffect effect, TransitionHandler handler) {
+        Objects.requireNonNull(handler, "handler cannot be null");
+        Objects.requireNonNull(effect, "effect cannot be null");
         transitions.put(effect, handler);
     }
 
@@ -218,7 +223,8 @@ public class StatusEffect extends UnlockableContent{
      * @param time The applies status effect time
      * @return whether a reaction occurred
      */
-    public boolean applyTransition(Unit unit, StatusEffect to, StatusEntry entry, float time){
+    public boolean applyTransition(Unit unit, StatusEffect to, StatusEntry entry, float time) {
+        Objects.requireNonNull(to, "to cannot be null");
         var trans = transitions.get(to);
         if(trans != null){
             trans.handle(unit, entry, time);
@@ -232,7 +238,8 @@ public class StatusEffect extends UnlockableContent{
     }
 
     @Override
-    public void createIcons(MultiPacker packer){
+    public void createIcons(MultiPacker packer) {
+        Objects.requireNonNull(packer, "packer cannot be null");
         super.createIcons(packer);
 
         if(outline){

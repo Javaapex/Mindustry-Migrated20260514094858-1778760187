@@ -24,14 +24,16 @@ public class PlanConfigFragment{
     Table table = new Table();
     BuildPlan selected;
 
-    public void build(Group parent){
+    public void build(Group parent) {
+        Objects.requireNonNull(parent, "parent cannot be null");
         table.visible = false;
         parent.addChild(table);
 
         Events.on(EventType.ResetEvent.class, e -> forceHide());
     }
 
-    public void showConfig(BuildPlan plan){
+    public void showConfig(BuildPlan plan) {
+        Objects.requireNonNull(plan, "plan cannot be null");
         if(this.selected == plan || plan.block == null){
             hide();
             return;

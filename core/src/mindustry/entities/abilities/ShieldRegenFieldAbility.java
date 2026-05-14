@@ -12,7 +12,7 @@ import mindustry.gen.*;
 import static mindustry.Vars.*;
 
 public class ShieldRegenFieldAbility extends Ability{
-    public float amount = 1, max = 100f, reload = 100, range = 60;
+    public float amount = 1, max = 100f, reload = 100, range = 60
     public Effect applyEffect = Fx.shieldApply;
     public Effect activeEffect = Fx.shieldWave;
     public Sound sound = Sounds.shieldWave;
@@ -32,7 +32,8 @@ public class ShieldRegenFieldAbility extends Ability{
     }
 
     @Override
-    public void addStats(Table t){
+    public void addStats(Table t) {
+        Objects.requireNonNull(t, "t cannot be null");
         super.addStats(t);
         t.add(Core.bundle.format("bullet.range", Strings.autoFixed(range / tilesize, 2)));
         t.row();
@@ -44,7 +45,8 @@ public class ShieldRegenFieldAbility extends Ability{
     }
 
     @Override
-    public void update(Unit unit){
+    public void update(Unit unit) {
+        Objects.requireNonNull(unit, "unit cannot be null");
         timer += Time.delta;
 
         if(timer >= reload){

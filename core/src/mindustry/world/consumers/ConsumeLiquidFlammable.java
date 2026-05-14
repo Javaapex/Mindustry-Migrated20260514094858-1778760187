@@ -21,12 +21,14 @@ public class ConsumeLiquidFlammable extends ConsumeLiquidFilter{
     }
 
     @Override
-    public void display(Stats stats){
+    public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");
         stats.add(booster ? Stat.booster : Stat.input, StatValues.liquidEffMultiplier(l -> l.flammability, amount * 60f, filter));
     }
 
     @Override
-    public float liquidEfficiencyMultiplier(Liquid liquid){
+    public float liquidEfficiencyMultiplier(Liquid liquid) {
+        Objects.requireNonNull(liquid, "liquid cannot be null");
         return liquid.flammability;
     }
 }

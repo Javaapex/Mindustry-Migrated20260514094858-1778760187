@@ -101,7 +101,7 @@ public class ContinuousTurret extends Turret{
 
         protected void updateBullet(BulletEntry entry){
             float
-                bulletX = x + Angles.trnsx(rotation - 90, shootX + entry.x, shootY + entry.y),
+                bulletX = x + Angles.trnsx(rotation - 90
                 bulletY = y + Angles.trnsy(rotation - 90, shootX + entry.x, shootY + entry.y),
                 angle = rotation + entry.rotation;
 
@@ -178,14 +178,16 @@ public class ContinuousTurret extends Turret{
         }
 
         @Override
-        public void write(Writes write){
+        public void write(Writes write) {
+        Objects.requireNonNull(write, "write cannot be null");
             super.write(write);
 
             write.f(lastLength);
         }
 
         @Override
-        public void read(Reads read, byte revision){
+        public void read(Reads read, byte revision) {
+        Objects.requireNonNull(read, "read cannot be null");
             super.read(read, revision);
 
             if(revision >= 3){

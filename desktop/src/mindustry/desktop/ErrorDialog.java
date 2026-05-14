@@ -11,7 +11,7 @@ public class ErrorDialog{
     public static void show(String text){
         Log.err(text);
         try{
-            //will fail in the future on 32-bit platforms as no natives will be loaded
+            //will fail in the future on 32
             SDL.SDL_ShowSimpleMessageBox(SDL.SDL_MESSAGEBOX_ERROR, "it's over", text);
         }catch(Throwable error){
             try{

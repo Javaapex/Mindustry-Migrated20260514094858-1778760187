@@ -18,7 +18,7 @@ public class NeoplasmUnitType extends UnitType{
         drawCell = false;
 
         abilities.add(new RegenAbility(){{
-            //fully regen in 70 seconds
+            //fully regen in 70
             percentAmount = 1f / (70f * 60f) * 100f;
         }});
 

@@ -49,6 +49,7 @@ public class Pump extends LiquidBlock{
             for(Tile other : tile.getLinkedTilesAs(this, tempTiles)){
                 if(canPump(other)){
                     if(liquidDrop != null && other.floor().liquidDrop != liquidDrop){
+
                         liquidDrop = null;
                         break;
                     }
@@ -81,10 +82,13 @@ public class Pump extends LiquidBlock{
     }
 
     @Override
-    public boolean canPlaceOn(Tile tile, Team team, int rotation){
+    public boolean canPlaceOn(Tile tile, Team team, int rotation) {
+        Objects.requireNonNull(team, "team cannot be null");
+        Objects.requireNonNull(tile, "tile cannot be null");
         if(isMultiblock()){
             Liquid last = null;
             for(Tile other : tile.getLinkedTilesAs(this, tempTiles)){
+
                 if(other.floor().liquidDrop == null) continue;
                 if(other.floor().liquidDrop != last && last != null) return false;
                 last = other.floor().liquidDrop;
@@ -130,7 +134,8 @@ public class Pump extends LiquidBlock{
         }
 
         @Override
-        public double sense(LAccess sensor){
+        public double sense(LAccess sensor) {
+        Objects.requireNonNull(sensor, "sensor cannot be null");
             if(sensor == LAccess.efficiency) return shouldConsume() ? efficiency : 0f;
             if(sensor == LAccess.totalLiquids) return liquidDrop == null ? 0f : liquids.get(liquidDrop);
             return super.sense(sensor);
@@ -145,6 +150,7 @@ public class Pump extends LiquidBlock{
 
             for(Tile other : tile.getLinkedTiles(tempTiles)){
                 if(canPump(other)){
+
                     liquidDrop = other.floor().liquidDrop;
                     amount += other.floor().liquidMultiplier;
                 }

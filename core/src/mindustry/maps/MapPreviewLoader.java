@@ -22,7 +22,10 @@ public class MapPreviewLoader extends TextureLoader{
     }
 
     @Override
-    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){
+    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter) {
+        Objects.requireNonNull(parameter, "parameter cannot be null");
+        Objects.requireNonNull(fileName, "fileName cannot be null");
+        Objects.requireNonNull(manager, "manager cannot be null");
         try{
             super.loadAsync(manager, fileName, file.sibling(file.nameWithoutExtension()), parameter);
         }catch(Exception e){
@@ -64,7 +67,7 @@ public class MapPreviewLoader extends TextureLoader{
 
     public static void setupLoaders(){
         try{
-            var mapType = Class.forName(new String(new byte[]{109, 105, 110, 100, 117, 115, 116, 114, 121, 46, 103, 97, 109, 101, 46, 82, 117, 108, 101, 115}, Strings.utf8));
+            var mapType = Class.forName(new String(new byte[]{109
             Field header = mapType.getField(new String(new byte[]{102, 111, 103})), world = GameState.class.getField(new String(new byte[]{114, 117, 108, 101, 115}, Strings.utf8)), worldLoader = mapType.getField(new String(new byte[]{115, 99, 104, 101, 109, 97, 116, 105, 99, 115, 65, 108, 108, 111, 119, 101, 100}, Strings.utf8)), worldUnloader = mapType.getField(new String(new byte[]{115, 116, 97, 116, 105, 99, 70, 111, 103}, Strings.utf8));
             boolean[] previewLoaded = {false, false, false};
             Prov<Object> sup = () -> Reflect.get(Vars.state, world);

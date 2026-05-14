@@ -58,7 +58,7 @@ public class PausedDialog extends BaseDialog{
 
         if(!mobile){
             float dw = 220f;
-            cont.defaults().width(dw).height(55).pad(5f);
+            cont.defaults().width(dw).height(55
 
             boolean showObjective = state.rules.sector != null && state.rules.sector.preset != null && state.rules.sector.preset.description != null;
 

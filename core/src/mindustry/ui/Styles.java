@@ -28,7 +28,7 @@ public class Styles{
 
     public static ButtonStyle defaultb, underlineb;
 
-    /** Default text button style - gray corners at 45 degrees. */
+    /** Default text button style - gray corners at 45
     public static TextButtonStyle defaultt,
     /** Flat, square, opaque. */
     flatt,
@@ -111,7 +111,7 @@ public class Styles{
         grayPanel = whiteui.tint(Pal.darkestGray);
         grayPanelDark = whiteui.tint(Pal.darkestestGray);
         flatDown = createFlatDown();
-        flatOver = whiteui.tint(Color.valueOf("454545"));
+        flatOver = whiteui.tint(Color.valueOf("454545
         accentDrawable = whiteui.tint(Pal.accent);
 
         defaultb = new ButtonStyle(){{

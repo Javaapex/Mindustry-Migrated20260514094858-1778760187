@@ -36,7 +36,7 @@ abstract class VelComp implements Posc{
     /** @return function to use for check solid state. if null, no checking is done. */
     @Nullable
     SolidPred solidity(){
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     boolean ignoreSolids(){

@@ -26,7 +26,8 @@ public class ClearFilter extends GenerateFilter{
     }
 
     @Override
-    public void apply(GenerateInput in){
+    public void apply(GenerateInput in) {
+        Objects.requireNonNull(in, "in cannot be null");
         if(ignore != Blocks.air && (in.block == ignore || in.floor == ignore || in.overlay == ignore)) return;
 
         if(in.block == target || in.floor == target || (target.isOverlay() && in.overlay == target)){

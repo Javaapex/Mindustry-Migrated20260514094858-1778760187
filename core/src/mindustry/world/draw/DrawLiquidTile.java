@@ -24,13 +24,15 @@ public class DrawLiquidTile extends DrawBlock{
     }
 
     @Override
-    public void draw(Building build){
+    public void draw(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         Liquid drawn = drawLiquid != null ? drawLiquid : build.liquids.current();
         LiquidBlock.drawTiledFrames(build.block.size, build.x, build.y, padLeft, padRight, padTop, padBottom, drawn, build.liquids.get(drawn) / build.block.liquidCapacity * alpha);
     }
 
     @Override
-    public void load(Block block){
+    public void load(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");
         if(padLeft < 0) padLeft = padding;
         if(padRight < 0) padRight = padding;
         if(padTop < 0) padTop = padding;

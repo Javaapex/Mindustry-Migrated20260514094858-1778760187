@@ -28,12 +28,14 @@ public abstract class Mod{
     }
 
     /** Called during sprite packing to allow adding custom textures */
-    public void packSprites(MultiPacker packer){
+    public void packSprites(MultiPacker packer) {
+        Objects.requireNonNull(packer, "packer cannot be null");
 
     }
 
     /** Register any commands to be used on the server side, e.g. from the console. */
-    public void registerServerCommands(CommandHandler handler){
+    public void registerServerCommands(CommandHandler handler) {
+        Objects.requireNonNull(handler, "handler cannot be null");
 
     }
 

@@ -82,7 +82,7 @@ public class AsyncCore{
             try{
                 future.get();
             }catch(Throwable t){
-                throw new RuntimeException(t);
+                throw new RuntimeException
             }
         }
 

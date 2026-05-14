@@ -47,7 +47,8 @@ public class SteamVent extends Floor{
     }
 
     @Override
-    public void drawMain(Tile tile){
+    public void drawMain(Tile tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         if(parent instanceof Floor floor){
             floor.drawMain(tile);
         }
@@ -73,7 +74,8 @@ public class SteamVent extends Floor{
     }
 
     @Override
-    public void renderUpdate(UpdateRenderState state){
+    public void renderUpdate(UpdateRenderState state) {
+        Objects.requireNonNull(state, "state cannot be null");
         if(state.tile.nearby(-1, -1) != null && state.tile.nearby(-1, -1).block() == Blocks.air && (state.data += Time.delta) >= effectSpacing){
             effect.at(state.tile.x * tilesize - tilesize, state.tile.y * tilesize - tilesize, effectColor);
             state.data = 0f;

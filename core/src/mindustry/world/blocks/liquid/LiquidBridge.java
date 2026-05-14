@@ -19,7 +19,8 @@ public class LiquidBridge extends ItemBridge{
     public class LiquidBridgeBuild extends ItemBridgeBuild{
 
         @Override
-        public void updateTransport(Building other){
+        public void updateTransport(Building other) {
+        Objects.requireNonNull(other, "other cannot be null");
             if(warmup >= 0.25f){
                 moved |= moveLiquid(other, liquids.current()) > 0.05f;
             }

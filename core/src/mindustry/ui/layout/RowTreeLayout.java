@@ -5,7 +5,8 @@ import arc.struct.*;
 public class RowTreeLayout implements TreeLayout{
 
     @Override
-    public void layout(TreeNode root){
+    public void layout(TreeNode root) {
+        Objects.requireNonNull(root, "root cannot be null");
        layout(root, 0, new IntSeq());
 
         /*

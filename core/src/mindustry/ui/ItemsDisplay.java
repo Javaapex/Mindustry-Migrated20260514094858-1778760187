@@ -21,7 +21,8 @@ public class ItemsDisplay extends Table{
         rebuild(new ItemSeq());
     }
 
-    public void rebuild(ItemSeq items){
+    public void rebuild(ItemSeq items, @Nullable boolean[] shine) {
+        Objects.requireNonNull(shine, "shine cannot be null");
         rebuild(items, null);
     }
 
@@ -33,7 +34,7 @@ public class ItemsDisplay extends Table{
         if(items == null) return;
 
         table(Tex.button, c -> {
-            c.margin(10).marginLeft(12).marginTop(15f);
+            c.margin(10).marginLeft(12
             c.marginRight(12f);
             c.left();
 

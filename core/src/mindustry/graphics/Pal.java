@@ -8,7 +8,7 @@ public class Pal{
     water = Color.valueOf("596ab8"),
     darkOutline = Color.valueOf("2d2f39"),
     thoriumPink = Color.valueOf("f9a3c7"),
-    coalBlack = Color.valueOf("272727"),
+    coalBlack = Color.valueOf("272727
 
     items = Color.valueOf("2ea756"),
     command = Color.valueOf("eab678"),
@@ -32,7 +32,7 @@ public class Pal{
     bulletYellowBack = Color.valueOf("f9c27a"),
 
     darkMetal = Color.valueOf("6e7080"),
-    darkerMetal = Color.valueOf("565666"),
+    darkerMetal = Color.valueOf("565666
     darkestMetal = Color.valueOf("38393f"),
 
     missileYellow = Color.valueOf("ffd2ae"),
@@ -79,7 +79,7 @@ public class Pal{
     accent = Color.valueOf("ffd37f"),
     stat = Color.valueOf("ffd37f"),
     negativeStat = Color.valueOf("e55454"),
-    gray = Color.valueOf("454545"),
+    gray = Color.valueOf("454545
     metalGrayDark = Color.valueOf("6e7080"),
     accentBack = Color.valueOf("d4816b"),
     place = Color.valueOf("6335f8"),

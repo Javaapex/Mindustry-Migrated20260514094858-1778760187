@@ -29,7 +29,8 @@ public class ConsumeItemExplode extends ConsumeItemFilter{
     }
 
     @Override
-    public void update(Building build){
+    public void update(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         var item = getConsumed(build);
 
         if(item != null){
@@ -44,16 +45,19 @@ public class ConsumeItemExplode extends ConsumeItemFilter{
     //as this consumer doesn't actually consume anything, all methods below are empty
 
     @Override
-    public void build(Building build, Table table){}
+    public void build(Building build, Table table) {
+        Objects.requireNonNull(table, "table cannot be null");}
 
     @Override
     public void trigger(Building build){}
 
     @Override
-    public void display(Stats stats){}
+    public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");}
 
     @Override
-    public void apply(Block block){}
+    public void apply(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");}
 
     @Override
     public float efficiency(Building build){

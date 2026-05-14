@@ -33,7 +33,8 @@ public class BorderImage extends Image{
         super(region);
     }
 
-    public BorderImage border(Color color){
+    public BorderImage border(Color color) {
+        Objects.requireNonNull(color, "color cannot be null");
         this.borderColor = color;
         return this;
     }

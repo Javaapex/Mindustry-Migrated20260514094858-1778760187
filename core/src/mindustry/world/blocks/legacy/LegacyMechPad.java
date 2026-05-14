@@ -14,7 +14,8 @@ public class LegacyMechPad extends LegacyBlock{
     public class LegacyMechPadBuild extends Building{
 
         @Override
-        public void read(Reads read, byte revision){
+        public void read(Reads read, byte revision) {
+        Objects.requireNonNull(read, "read cannot be null");
             super.read(read, revision);
             //read 3 floats for pad data, and discard them
             read.f();

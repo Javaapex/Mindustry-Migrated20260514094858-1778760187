@@ -18,7 +18,7 @@ public class LightningBulletType extends BulletType{
         hittable = false;
         //for stats
         status = StatusEffects.shocked;
-        lightningLength = 25;
+        lightningLength = 25
         lightningLengthRand = 0;
         lightningColor = Pal.lancerLaser;
     }
@@ -34,7 +34,8 @@ public class LightningBulletType extends BulletType{
     }
 
     @Override
-    public void init(Bullet b){
+    public void init(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.init(b);
 
         Lightning.create(b, lightningColor, damage, b.x, b.y, b.rotation(), lightningLength + Mathf.random(lightningLengthRand));

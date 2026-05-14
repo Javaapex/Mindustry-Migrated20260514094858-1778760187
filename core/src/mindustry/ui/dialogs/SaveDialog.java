@@ -24,7 +24,7 @@ public class SaveDialog extends LoadDialog{
     public void addSetup(){
 
         buttons.button("@save.new", Icon.add, () ->
-            ui.showTextInput("@save", "@save.newslot", 30, "",
+            ui.showTextInput("@save", "@save.newslot", 30
             text -> ui.loadAnd("@saving", () -> {
             control.saves.addSave(text);
             Core.app.post(() -> Core.app.post(this::setup));
@@ -32,7 +32,9 @@ public class SaveDialog extends LoadDialog{
     }
 
     @Override
-    public void modifyButton(TextButton button, SaveSlot slot){
+    public void modifyButton(TextButton button, SaveSlot slot) {
+        Objects.requireNonNull(slot, "slot cannot be null");
+        Objects.requireNonNull(button, "button cannot be null");
         button.clicked(() -> {
             if(button.childrenPressed()) return;
 

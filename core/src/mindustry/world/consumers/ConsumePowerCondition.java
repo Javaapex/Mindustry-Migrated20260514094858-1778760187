@@ -13,7 +13,8 @@ public class ConsumePowerCondition extends ConsumePower{
     }
 
     @Override
-    public float requestedPower(Building entity){
+    public float requestedPower(Building entity) {
+        Objects.requireNonNull(entity, "entity cannot be null");
         return consume.get(entity) ? usage : 0f;
     }
 }

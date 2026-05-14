@@ -33,7 +33,8 @@ public class SwitchBlock extends Block{
     }
 
     @Override
-    public boolean canBreak(Tile tile){
+    public boolean canBreak(Tile tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         return accessible();
     }
 
@@ -50,7 +51,8 @@ public class SwitchBlock extends Block{
         }
 
         @Override
-        public boolean collide(Bullet other){
+        public boolean collide(Bullet other) {
+        Objects.requireNonNull(other, "other cannot be null");
             return !privileged;
         }
 
@@ -81,7 +83,8 @@ public class SwitchBlock extends Block{
         }
 
         @Override
-        public void read(Reads read, byte revision){
+        public void read(Reads read, byte revision) {
+        Objects.requireNonNull(read, "read cannot be null");
             super.read(read, revision);
 
             if(revision == 1){
@@ -90,7 +93,8 @@ public class SwitchBlock extends Block{
         }
 
         @Override
-        public void write(Writes write){
+        public void write(Writes write) {
+        Objects.requireNonNull(write, "write cannot be null");
             super.write(write);
 
             write.bool(enabled);

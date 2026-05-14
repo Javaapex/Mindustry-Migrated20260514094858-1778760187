@@ -46,7 +46,9 @@ public class Bar extends Element{
         this.value = lastValue = blink = value;
     }
 
-    public void set(Prov<String> name, Floatp fraction, Color color){
+    public void set(Prov<String> name, Floatp fraction, Color color) {
+        Objects.requireNonNull(color, "color cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         this.fraction = fraction;
         this.lastValue = fraction.get();
         this.blinkColor.set(color);

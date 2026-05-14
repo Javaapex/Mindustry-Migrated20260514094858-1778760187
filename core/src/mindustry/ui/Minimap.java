@@ -25,7 +25,8 @@ public class Minimap extends Table{
 
                 addListener(new ClickListener(KeyCode.mouseRight){
                     @Override
-                    public void clicked(InputEvent event, float cx, float cy){
+                    public void clicked(InputEvent event, float cx, float cy) {
+        Objects.requireNonNull(event, "event cannot be null");
                         var region = renderer.minimap.getRegion();
                         if(region == null) return;
 
@@ -79,7 +80,8 @@ public class Minimap extends Table{
             }
 
             @Override
-            public void touchUp(InputEvent event, float x, float y, int pointer, KeyCode button){
+            public void touchUp(InputEvent event, float x, float y, int pointer, KeyCode button) {
+        Objects.requireNonNull(button, "button cannot be null");
                 if(inTapSquare()){
                     super.touchUp(event, x, y, pointer, button);
                 }else{

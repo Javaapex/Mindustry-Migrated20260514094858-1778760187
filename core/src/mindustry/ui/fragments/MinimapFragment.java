@@ -36,7 +36,8 @@ public class MinimapFragment{
         return Tmp.r1.set(w/2f + panx*zoom - size/2f, h/2f + pany*zoom - size/2f * ratio, size, size * ratio);
     }
 
-    public void build(Group parent){
+    public void build(Group parent) {
+        Objects.requireNonNull(parent, "parent cannot be null");
         elem = parent.fill((x, y, w, h) -> {
             w = Core.graphics.getWidth();
             h = Core.graphics.getHeight();
@@ -76,7 +77,8 @@ public class MinimapFragment{
         elem.addListener(new ElementGestureListener(){
 
             @Override
-            public void zoom(InputEvent event, float initialDistance, float distance){
+            public void zoom(InputEvent event, float initialDistance, float distance) {
+        Objects.requireNonNull(event, "event cannot be null");
                 if(lastZoom < 0){
                     lastZoom = zoom;
                 }
@@ -95,7 +97,8 @@ public class MinimapFragment{
             }
 
             @Override
-            public void touchDown(InputEvent event, float x, float y, int pointer, KeyCode button){
+            public void touchDown(InputEvent event, float x, float y, int pointer, KeyCode button) {
+        Objects.requireNonNull(button, "button cannot be null");
                 super.touchDown(event, x, y, pointer, button);
                 if(button == KeyCode.mouseRight){
                     panTo(x, y);
@@ -126,7 +129,8 @@ public class MinimapFragment{
             }
 
             @Override
-            public boolean keyDown(InputEvent event, KeyCode keycode){
+            public boolean keyDown(InputEvent event, KeyCode keycode) {
+        Objects.requireNonNull(keycode, "keycode cannot be null");
                 if(keycode == Binding.ping.value.key){
                     Vec2 pos = convert(event.stageX, event.stageY).cpy();
                     if(input.ctrl()){

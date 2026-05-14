@@ -21,7 +21,8 @@ public class PointBulletType extends BulletType{
      }
 
     @Override
-    public void init(Bullet b){
+    public void init(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.init(b);
 
         float px = b.x + b.lifetime * b.vel.x,

@@ -371,7 +371,7 @@ public class SerpuloTechTree{
                     });
 
                     //override research requirements to have graphite, not coal
-                    node(crawler, ItemStack.with(Items.silicon, 400, Items.graphite, 400), () -> {
+                    node(crawler, ItemStack.with(Items.silicon, 400
                         node(atrax, () -> {
                             node(spiroct, () -> {
                                 node(arkyid, () -> {

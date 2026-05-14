@@ -31,7 +31,9 @@ public class LiquidVoid extends Block{
         }
 
         @Override
-        public boolean acceptLiquid(Building source, Liquid liquid){
+        public boolean acceptLiquid(Building source, Liquid liquid) {
+        Objects.requireNonNull(liquid, "liquid cannot be null");
+        Objects.requireNonNull(source, "source cannot be null");
             return enabled;
         }
 

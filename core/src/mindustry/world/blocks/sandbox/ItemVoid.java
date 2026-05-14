@@ -25,7 +25,9 @@ public class ItemVoid extends Block{
         }
 
         @Override
-        public void handleItem(Building source, Item item){
+        public void handleItem(Building source, Item item) {
+        Objects.requireNonNull(item, "item cannot be null");
+        Objects.requireNonNull(source, "source cannot be null");
             flowItems.handleFlow(item, 1);
         }
 

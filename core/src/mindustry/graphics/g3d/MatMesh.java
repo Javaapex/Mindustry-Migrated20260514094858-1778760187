@@ -16,7 +16,10 @@ public class MatMesh implements GenericMesh{
     }
 
     @Override
-    public void render(PlanetParams params, Mat3D projection, Mat3D transform){
+    public void render(PlanetParams params, Mat3D projection, Mat3D transform) {
+        Objects.requireNonNull(transform, "transform cannot be null");
+        Objects.requireNonNull(projection, "projection cannot be null");
+        Objects.requireNonNull(params, "params cannot be null");
         mesh.render(params, projection, tmp.set(transform).mul(mat));
     }
 

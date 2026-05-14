@@ -11,14 +11,16 @@ public class DrawPumpLiquid extends DrawBlock{
     public TextureRegion liquid;
 
     @Override
-    public void draw(Building build){
+    public void draw(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         if(!(build instanceof PumpBuild pump) || pump.liquidDrop == null) return;
 
         Drawf.liquid(liquid, build.x, build.y, build.liquids.get(pump.liquidDrop) / build.block.liquidCapacity, pump.liquidDrop.color);
     }
 
     @Override
-    public void load(Block block){
+    public void load(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");
         liquid = Core.atlas.find(block.name + "-liquid");
     }
 }

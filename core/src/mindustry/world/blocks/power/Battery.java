@@ -54,7 +54,9 @@ public class Battery extends PowerDistributor{
     }
 
     @Override
-    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list){
+    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list) {
+        Objects.requireNonNull(list, "list cannot be null");
+        Objects.requireNonNull(plan, "plan cannot be null");
         drawer.drawPlan(this, plan, list);
     }
 
@@ -64,7 +66,8 @@ public class Battery extends PowerDistributor{
     }
 
     @Override
-    public void getRegionsToOutline(Seq<TextureRegion> out){
+    public void getRegionsToOutline(Seq<TextureRegion> out) {
+        Objects.requireNonNull(out, "out cannot be null");
         drawer.getRegionsToOutline(this, out);
     }
 
@@ -86,7 +89,8 @@ public class Battery extends PowerDistributor{
         }
 
         @Override
-        public void overwrote(Seq<Building> previous){
+        public void overwrote(Seq<Building> previous) {
+        Objects.requireNonNull(previous, "previous cannot be null");
             for(Building other : previous){
                 if(other.power != null && other.block.consPower != null && other.block.consPower.buffered){
                     float amount = other.block.consPower.capacity * other.power.status;

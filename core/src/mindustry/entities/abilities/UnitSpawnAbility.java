@@ -34,7 +34,8 @@ public class UnitSpawnAbility extends Ability{
     }
 
     @Override
-    public void addStats(Table t){
+    public void addStats(Table t) {
+        Objects.requireNonNull(t, "t cannot be null");
         super.addStats(t);
         t.add(abilityStat("buildtime", Strings.autoFixed(spawnTime / 60f, 2)));
         t.row();
@@ -42,7 +43,8 @@ public class UnitSpawnAbility extends Ability{
     }
 
     @Override
-    public void update(Unit unit){
+    public void update(Unit unit) {
+        Objects.requireNonNull(unit, "unit cannot be null");
         timer += Time.delta * state.rules.unitBuildSpeed(unit.team);
 
         if(timer >= spawnTime && Units.canCreate(unit.team, this.unit)){
@@ -66,7 +68,7 @@ public class UnitSpawnAbility extends Ability{
         if(Units.canCreate(unit.team, this.unit)){
             Draw.draw(Draw.z(), () -> {
                 float x = unit.x + Angles.trnsx(unit.rotation, spawnY, -spawnX), y = unit.y + Angles.trnsy(unit.rotation, spawnY, -spawnX);
-                Drawf.construct(x, y, this.unit.fullIcon, unit.rotation - 90, timer / spawnTime, 1f, timer);
+                Drawf.construct(x, y, this.unit.fullIcon, unit.rotation - 90
             });
         }
     }

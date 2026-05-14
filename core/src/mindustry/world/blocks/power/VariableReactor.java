@@ -38,12 +38,12 @@ public class VariableReactor extends PowerGenerator{
         rebuildable = false;
 
 
-        explosionRadius = 16;
-        explosionDamage = 1500;
+        explosionRadius = 16
+        explosionDamage = 1500
         explodeEffect = new MultiEffect(Fx.bigShockwave, new WrapEffect(Fx.titanSmoke, Color.valueOf("e3ae6f")));
         explodeSound = Sounds.explosionReactor2;
 
-        explosionPuddles = 70;
+        explosionPuddles = 70
         explosionPuddleRange = tilesize * 6f;
         explosionPuddleLiquid = Liquids.slag;
         explosionPuddleAmount = 100f;
@@ -152,7 +152,8 @@ public class VariableReactor extends PowerGenerator{
         }
 
         @Override
-        public void write(Writes write){
+        public void write(Writes write) {
+        Objects.requireNonNull(write, "write cannot be null");
             super.write(write);
 
             write.f(heat);
@@ -161,7 +162,8 @@ public class VariableReactor extends PowerGenerator{
         }
 
         @Override
-        public void read(Reads read, byte revision){
+        public void read(Reads read, byte revision) {
+        Objects.requireNonNull(read, "read cannot be null");
             super.read(read, revision);
 
             heat = read.f();

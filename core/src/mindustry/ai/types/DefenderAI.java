@@ -41,6 +41,6 @@ public class DefenderAI extends AIController{
             return unit.closestEnemyCore();
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

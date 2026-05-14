@@ -18,7 +18,8 @@ public class EditorTile extends Tile{
     }
 
     @Override
-    public void setFloor(Floor type){
+    public void setFloor(Floor type) {
+        Objects.requireNonNull(type, "type cannot be null");
         if(skip()){
             super.setFloor(type);
             return;
@@ -48,7 +49,9 @@ public class EditorTile extends Tile{
     }
 
     @Override
-    public void setBlock(Block type, Team team, int rotation, Prov<Building> entityprov){
+    public void setBlock(Block type, Team team, int rotation, Prov<Building> entityprov) {
+        Objects.requireNonNull(entityprov, "entityprov cannot be null");
+        Objects.requireNonNull(team, "team cannot be null");
         Block prev = this.block;
         Tile prevCenter = (build == null ? this : build.tile);
 
@@ -108,7 +111,8 @@ public class EditorTile extends Tile{
     }
 
     @Override
-    public void setOverlay(Block overlay){
+    public void setOverlay(Block overlay) {
+        Objects.requireNonNull(overlay, "overlay cannot be null");
         if(skip()){
             super.setOverlay(overlay);
             return;

@@ -14,7 +14,7 @@ import mindustry.world.*;
 import static mindustry.Vars.*;
 
 public class TantrosPlanetGenerator extends PlanetGenerator{
-    Color c1 = Color.valueOf("5057a6"), c2 = Color.valueOf("272766");
+    Color c1 = Color.valueOf("5057a6"), c2 = Color.valueOf("272766
 
     Block[][] arr = {
     {Blocks.redmat, Blocks.redmat, Blocks.darksand, Blocks.bluemat, Blocks.bluemat}
@@ -25,28 +25,33 @@ public class TantrosPlanetGenerator extends PlanetGenerator{
     }
 
     @Override
-    public float getHeight(Vec3 position){
+    public float getHeight(Vec3 position) {
+        Objects.requireNonNull(position, "position cannot be null");
         return 0;
     }
 
     @Override
-    public void getColor(Vec3 position, Color out){
-        float depth = Simplex.noise3d(seed, 2, 0.56, 1.7f, position.x, position.y, position.z) / 2f;
+    public void getColor(Vec3 position, Color out) {
+        Objects.requireNonNull(out, "out cannot be null");
+        float depth = Simplex.noise3d(seed, 2, 0.56
         out.set(c1).lerp(c2, Mathf.clamp(Mathf.round(depth, 0.15f))).a(1f - 0.2f).toFloatBits();
     }
 
     @Override
     public float getSizeScl(){
-        return 2000;
+        return 2000
     }
 
     @Override
-    public void addWeather(Sector sector, Rules rules){
+    public void addWeather(Sector sector, Rules rules) {
+        Objects.requireNonNull(rules, "rules cannot be null");
+        Objects.requireNonNull(sector, "sector cannot be null");
         //no weather... yet
     }
 
     @Override
-    public void genTile(Vec3 position, TileGen tile){
+    public void genTile(Vec3 position, TileGen tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         tile.floor = getBlock(position);
 
         if(tile.floor == Blocks.redmat && rand.chance(0.1)){

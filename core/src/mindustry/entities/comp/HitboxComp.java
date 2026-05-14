@@ -62,7 +62,8 @@ abstract class HitboxComp implements Posc, Sized, QuadTreeObject{
     }
 
     @Override
-    public void hitbox(Rect rect){
+    public void hitbox(Rect rect) {
+        Objects.requireNonNull(rect, "rect cannot be null");
         rect.setCentered(x, y, hitSize, hitSize);
     }
 

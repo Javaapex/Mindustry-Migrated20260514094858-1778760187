@@ -27,7 +27,8 @@ public class CampaignCompleteDialog extends BaseDialog{
         buttons.button("@continue", Icon.ok, this::hide);
     }
 
-    public void show(Planet planet){
+    public void show(Planet planet) {
+        Objects.requireNonNull(planet, "planet cannot be null");
         cont.clear();
 
         cont.add(Core.bundle.format("campaign.complete", "[#" + planet.iconColor + "]" + planet.localizedName + "[]")).row();

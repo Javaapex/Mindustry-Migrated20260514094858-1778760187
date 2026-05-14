@@ -16,7 +16,8 @@ public class EmptyFloor extends Floor{
     }
 
     @Override
-    public void drawBase(Tile tile){
+    public void drawBase(Tile tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         //draws only edges, never itself
         drawEdges(tile);
 

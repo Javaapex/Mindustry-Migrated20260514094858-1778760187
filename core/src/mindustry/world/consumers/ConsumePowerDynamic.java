@@ -21,12 +21,14 @@ public class ConsumePowerDynamic extends ConsumePower{
     }
 
     @Override
-    public float requestedPower(Building entity){
+    public float requestedPower(Building entity) {
+        Objects.requireNonNull(entity, "entity cannot be null");
         return usage.get(entity);
     }
 
     @Override
-    public void display(Stats stats){
+    public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");
         if(displayedPowerUsage != 0f){
             stats.add(Stat.powerUse, displayedPowerUsage * 60f, StatUnit.powerSecond);
         }

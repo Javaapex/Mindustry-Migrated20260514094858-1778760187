@@ -34,7 +34,7 @@ public class MinerAI extends AIController{
         CommandAI ai = unit.controller() instanceof CommandAI a ? a : null;
 
         if(mining){
-            if(timer.get(timerTarget2, 60 * 4) || targetItem == null){
+            if(timer.get(timerTarget2, 60
                 if(ai != null && !ai.hasStance(UnitStance.mineAuto)){
                     targetItem = content.items().min(i -> ((unit.type.mineFloor && indexer.hasOre(i)) || (unit.type.mineWalls && indexer.hasWallOre(i))) && unit.canMine(i) && ai.hasStance(ItemUnitStance.getByItem(i)), i -> core.items.get(i));
                 }else{

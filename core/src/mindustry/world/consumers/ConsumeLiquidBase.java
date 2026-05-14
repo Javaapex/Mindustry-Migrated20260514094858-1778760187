@@ -14,7 +14,8 @@ public abstract class ConsumeLiquidBase extends Consume{
     public ConsumeLiquidBase(){}
 
     @Override
-    public void apply(Block block){
+    public void apply(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");
         block.hasLiquids = true;
     }
 

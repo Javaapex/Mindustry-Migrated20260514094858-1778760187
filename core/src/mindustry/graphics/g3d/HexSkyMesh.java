@@ -16,12 +16,14 @@ public class HexSkyMesh extends PlanetMesh{
     public HexSkyMesh(Planet planet, int seed, float speed, float radius, int divisions, Color color, int octaves, float persistence, float scl, float thresh){
         super(planet, MeshBuilder.buildHex(new HexMesher(){
             @Override
-            public float getHeight(Vec3 position){
+            public float getHeight(Vec3 position) {
+        Objects.requireNonNull(position, "position cannot be null");
                 return 1f;
             }
 
             @Override
-            public void getColor(Vec3 position, Color out){
+            public void getColor(Vec3 position, Color out) {
+        Objects.requireNonNull(out, "out cannot be null");
                 out.set(color);
             }
 
@@ -42,7 +44,10 @@ public class HexSkyMesh extends PlanetMesh{
     }
 
     @Override
-    public void render(PlanetParams params, Mat3D projection, Mat3D transform){
+    public void render(PlanetParams params, Mat3D projection, Mat3D transform) {
+        Objects.requireNonNull(transform, "transform cannot be null");
+        Objects.requireNonNull(projection, "projection cannot be null");
+        Objects.requireNonNull(params, "params cannot be null");
         //don't waste performance rendering 0-alpha clouds
         if(params.planet == planet && Mathf.zero(1f - params.uiAlpha, 0.01f)) return;
 

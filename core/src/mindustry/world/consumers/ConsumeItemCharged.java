@@ -16,7 +16,8 @@ public class ConsumeItemCharged extends ConsumeItemEfficiency{
     }
 
     @Override
-    public float itemEfficiencyMultiplier(Item item){
+    public float itemEfficiencyMultiplier(Item item) {
+        Objects.requireNonNull(item, "item cannot be null");
         return item.charge;
     }
 }

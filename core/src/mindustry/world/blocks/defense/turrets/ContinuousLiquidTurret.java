@@ -24,7 +24,8 @@ public class ContinuousLiquidTurret extends ContinuousTurret{
     }
 
     /** Initializes accepted ammo map. Format: [liquid1, bullet1, liquid2, bullet2...] */
-    public void ammo(Object... objects){
+    public void ammo(Object... objects) {
+        Objects.requireNonNull(objects, "objects cannot be null");
         ammoTypes = ObjectMap.of(objects);
     }
 
@@ -49,7 +50,8 @@ public class ContinuousLiquidTurret extends ContinuousTurret{
             }
 
             @Override
-            public void display(Stats stats){
+            public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");
 
             }
         });
@@ -87,7 +89,8 @@ public class ContinuousLiquidTurret extends ContinuousTurret{
         }
 
         @Override
-        public Object senseObject(LAccess sensor){
+        public Object senseObject(LAccess sensor) {
+        Objects.requireNonNull(sensor, "sensor cannot be null");
             return switch(sensor){
                 case currentAmmoType -> liquids.current();
                 default -> super.senseObject(sensor);
@@ -125,12 +128,15 @@ public class ContinuousLiquidTurret extends ContinuousTurret{
         }
 
         @Override
-        public boolean acceptItem(Building source, Item item){
+        public boolean acceptItem(Building source, Item item) {
+        Objects.requireNonNull(item, "item cannot be null");
+        Objects.requireNonNull(source, "source cannot be null");
             return false;
         }
 
         @Override
-        public boolean acceptLiquid(Building source, Liquid liquid){
+        public boolean acceptLiquid(Building source, Liquid liquid) {
+        Objects.requireNonNull(liquid, "liquid cannot be null");
             return ammoTypes.get(liquid) != null &&
                 (liquids.current() == liquid ||
                 ((!ammoTypes.containsKey(liquids.current()) || liquids.get(liquids.current()) <= 1f / ammoTypes.get(liquids.current()).ammoMultiplier + 0.001f)));

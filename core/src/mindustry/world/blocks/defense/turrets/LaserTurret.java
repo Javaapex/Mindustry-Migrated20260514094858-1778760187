@@ -72,7 +72,7 @@ public class LaserTurret extends PowerTurret{
 
                 for(var entry : bullets){
                     float
-                    bulletX = x + Angles.trnsx(rotation - 90, shootX + entry.x, shootY + entry.y),
+                    bulletX = x + Angles.trnsx(rotation - 90
                     bulletY = y + Angles.trnsy(rotation - 90, shootX + entry.x, shootY + entry.y),
                     angle = rotation + entry.rotation;
 
@@ -96,7 +96,7 @@ public class LaserTurret extends PowerTurret{
                     reloadCounter -= used * liquid.heatCapacity * coolantMultiplier;
                     liquids.remove(liquid, used);
 
-                    if(Mathf.chance(0.06 * used)){
+                    if(Mathf.chance(0.06
                         coolEffect.at(x + Mathf.range(size * tilesize / 2f), y + Mathf.range(size * tilesize / 2f));
                     }
                 }else{

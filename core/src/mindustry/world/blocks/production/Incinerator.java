@@ -56,7 +56,9 @@ public class Incinerator extends Block{
         }
 
         @Override
-        public void handleItem(Building source, Item item){
+        public void handleItem(Building source, Item item) {
+        Objects.requireNonNull(item, "item cannot be null");
+        Objects.requireNonNull(source, "source cannot be null");
             if(Mathf.chance(0.3)){
                 effect.at(x, y);
             }
@@ -68,8 +70,9 @@ public class Incinerator extends Block{
         }
 
         @Override
-        public void handleLiquid(Building source, Liquid liquid, float amount){
-            if(Mathf.chance(0.02)){
+        public void handleLiquid(Building source, Liquid liquid, float amount) {
+        Objects.requireNonNull(liquid, "liquid cannot be null");
+            if(Mathf.chance(0.02
                 effect.at(x, y);
             }
         }

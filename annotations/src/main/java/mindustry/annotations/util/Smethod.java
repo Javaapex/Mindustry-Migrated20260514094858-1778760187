@@ -14,7 +14,8 @@ public class Smethod extends Selement<ExecutableElement>{
         super(executableElement);
     }
 
-    public boolean isAny(Modifier... mod){
+    public boolean isAny(Modifier... mod) {
+        Objects.requireNonNull(mod, "mod cannot be null");
         for(Modifier m : mod){
             if(is(m)) return true;
         }

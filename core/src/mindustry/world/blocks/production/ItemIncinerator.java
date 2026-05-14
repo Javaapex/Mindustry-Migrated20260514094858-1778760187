@@ -54,7 +54,9 @@ public class ItemIncinerator extends Block{
         }
 
         @Override
-        public void handleItem(Building source, Item item){
+        public void handleItem(Building source, Item item) {
+        Objects.requireNonNull(item, "item cannot be null");
+        Objects.requireNonNull(source, "source cannot be null");
             if(Mathf.chance(effectChance)){
                 effect.at(x, y);
             }

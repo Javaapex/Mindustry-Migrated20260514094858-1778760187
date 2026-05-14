@@ -15,7 +15,8 @@ public class DrawMultiWeave extends DrawBlock{
     public float pulse = 0.3f, pulseScl = 10f;
 
     @Override
-    public void draw(Building build){
+    public void draw(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         Draw.color(weaveColor);
         if(fadeWeave){
             Draw.alpha(build.warmup());
@@ -41,7 +42,8 @@ public class DrawMultiWeave extends DrawBlock{
     }
 
     @Override
-    public void load(Block block){
+    public void load(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");
         weave = Core.atlas.find(block.name + "-weave");
         glow = Core.atlas.find(block.name + "-weave-glow");
     }

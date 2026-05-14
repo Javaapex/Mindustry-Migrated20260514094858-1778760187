@@ -24,7 +24,8 @@ public class ConsumePower extends Consume{
     }
 
     @Override
-    public void apply(Block block){
+    public void apply(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");
         block.hasPower = true;
         block.consPower = this;
     }
@@ -35,12 +36,14 @@ public class ConsumePower extends Consume{
     }
 
     @Override
-    public float efficiency(Building build){
+    public float efficiency(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         return build.power.status;
     }
 
     @Override
-    public void display(Stats stats){
+    public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");
         if(buffered){
             stats.add(Stat.powerCapacity, capacity, StatUnit.none);
         }else if(usage > 0f){
@@ -53,7 +56,8 @@ public class ConsumePower extends Consume{
      * @param entity The entity which contains the power module.
      * @return The amount of power which is requested per tick.
      */
-    public float requestedPower(Building entity){
+    public float requestedPower(Building entity) {
+        Objects.requireNonNull(entity, "entity cannot be null");
         return buffered ?
             (1f - entity.power.status) * capacity :
             usage * (entity.shouldConsume() ? 1f : 0f);

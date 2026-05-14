@@ -13,14 +13,18 @@ public class ArmoredConduit extends Conduit{
     }
 
     @Override
-    public boolean blends(Tile tile, int rotation, int otherx, int othery, int otherrot, Block otherblock){
+    public boolean blends(Tile tile, int rotation, int otherx, int othery, int otherrot, Block otherblock) {
+        Objects.requireNonNull(otherblock, "otherblock cannot be null");
+        Objects.requireNonNull(tile, "tile cannot be null");
         return (otherblock.outputsLiquid && blendsArmored(tile, rotation, otherx, othery, otherrot, otherblock)) ||
             (lookingAt(tile, rotation, otherx, othery, otherblock) && otherblock.hasLiquids) || otherblock instanceof LiquidJunction;
     }
 
     public class ArmoredConduitBuild extends ConduitBuild{
         @Override
-        public boolean acceptLiquid(Building source, Liquid liquid){
+        public boolean acceptLiquid(Building source, Liquid liquid) {
+        Objects.requireNonNull(liquid, "liquid cannot be null");
+        Objects.requireNonNull(source, "source cannot be null");
             //TODO the proximity check is a super hacky solution for block-to-conduit through a junction...
             return super.acceptLiquid(source, liquid) && (tile == null || source.block instanceof Conduit || source.block instanceof DirectionLiquidBridge || source.block instanceof LiquidJunction ||
                 source.tile.absoluteRelativeTo(tile.x, tile.y) == rotation || !source.proximity.contains(this));

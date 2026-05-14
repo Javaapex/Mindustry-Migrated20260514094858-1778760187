@@ -17,7 +17,7 @@ public class TallBlock extends Block{
     public TallBlock(String name){
         super(name);
         solid = true;
-        clipSize = 90;
+        clipSize = 90
         customShadow = true;
     }
 
@@ -28,7 +28,8 @@ public class TallBlock extends Block{
     }
 
     @Override
-    public void drawBase(Tile tile){
+    public void drawBase(Tile tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         float rot = Mathf.randomSeedRange(tile.pos() + 1, rotationRand);
 
         Draw.z(shadowLayer);

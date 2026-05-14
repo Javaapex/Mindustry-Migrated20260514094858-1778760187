@@ -19,7 +19,7 @@ public class SectorPresets{
     public static void load(){
         //region serpulo
 
-        groundZero = new SectorPreset("groundZero", serpulo, 15){{
+        groundZero = new SectorPreset("groundZero", serpulo, 15
             alwaysUnlocked = true;
             addStartingItems = true;
             captureWave = 10;
@@ -29,7 +29,7 @@ public class SectorPresets{
             startWaveTimeMultiplier = 3f;
         }};
 
-        saltFlats = new SectorPreset("saltFlats", serpulo, 101){{
+        saltFlats = new SectorPreset("saltFlats", serpulo, 101
             difficulty = 5;
         }};
 

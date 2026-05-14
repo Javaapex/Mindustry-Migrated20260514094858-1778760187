@@ -16,7 +16,8 @@ public class BlockConfigFragment{
     Table table = new Table();
     Building selected;
 
-    public void build(Group parent){
+    public void build(Group parent) {
+        Objects.requireNonNull(parent, "parent cannot be null");
         table.visible = false;
         parent.addChild(table);
 
@@ -36,7 +37,8 @@ public class BlockConfigFragment{
         return selected;
     }
 
-    public void showConfig(Building tile){
+    public void showConfig(Building tile) {
+        Objects.requireNonNull(tile, "tile cannot be null");
         if(selected != null) selected.onConfigureClosed();
         if(tile.configTapped()){
             selected = tile;

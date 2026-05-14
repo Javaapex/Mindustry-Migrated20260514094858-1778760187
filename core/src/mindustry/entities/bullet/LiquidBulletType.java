@@ -47,7 +47,8 @@ public class LiquidBulletType extends BulletType{
     }
 
     @Override
-    public void update(Bullet b){
+    public void update(Bullet b) {
+        Objects.requireNonNull(b, "b cannot be null");
         super.update(b);
 
         if(liquid.willBoil() && b.time >= Mathf.randomSeed(b.id, boilTime)){

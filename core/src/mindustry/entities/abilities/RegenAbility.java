@@ -11,7 +11,8 @@ public class RegenAbility extends Ability{
     public float amount = 0f;
 
     @Override
-    public void addStats(Table t){
+    public void addStats(Table t) {
+        Objects.requireNonNull(t, "t cannot be null");
         super.addStats(t);
 
         boolean flat = amount >= 0.001f;
@@ -26,7 +27,8 @@ public class RegenAbility extends Ability{
     }
 
     @Override
-    public void update(Unit unit){
+    public void update(Unit unit) {
+        Objects.requireNonNull(unit, "unit cannot be null");
         unit.heal((unit.maxHealth * percentAmount / 100f + amount) * Time.delta);
     }
 }

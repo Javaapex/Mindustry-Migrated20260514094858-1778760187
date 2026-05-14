@@ -32,11 +32,14 @@ public class WrapEffect extends Effect{
     }
 
     @Override
-    public void render(EffectContainer e){
+    public void render(EffectContainer e) {
+        Objects.requireNonNull(e, "e cannot be null");
     }
 
     @Override
-    public void create(float x, float y, float rotation, Color color, Object data){
+    public void create(float x, float y, float rotation, Color color, Object data) {
+        Objects.requireNonNull(data, "data cannot be null");
+        Objects.requireNonNull(color, "color cannot be null");
         effect.create(x, y, this.rotation, this.color, data);
     }
 }

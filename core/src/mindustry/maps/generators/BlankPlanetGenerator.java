@@ -8,12 +8,16 @@ import mindustry.world.*;
 public class BlankPlanetGenerator extends PlanetGenerator{
 
     @Override
-    public void addWeather(Sector sector, Rules rules){
+    public void addWeather(Sector sector, Rules rules) {
+        Objects.requireNonNull(rules, "rules cannot be null");
+        Objects.requireNonNull(sector, "sector cannot be null");
 
     }
 
     @Override
-    public void generate(Tiles tiles, Sector sec, WorldParams params){
+    public void generate(Tiles tiles, Sector sec, WorldParams params) {
+        Objects.requireNonNull(params, "params cannot be null");
+        Objects.requireNonNull(tiles, "tiles cannot be null");
         this.tiles = tiles;
         this.sector = sec;
         this.rand.setSeed(sec.id + params.seedOffset + baseSeed);

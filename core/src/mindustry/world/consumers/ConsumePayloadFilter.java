@@ -24,7 +24,8 @@ public class ConsumePayloadFilter extends Consume{
     }
 
     @Override
-    public float efficiency(Building build){
+    public float efficiency(Building build) {
+        Objects.requireNonNull(build, "build cannot be null");
         var payloads = build.getPayloads();
         for(var block : fitting){
             if(payloads.contains(block, 1)){
@@ -46,12 +47,14 @@ public class ConsumePayloadFilter extends Consume{
     }
 
     @Override
-    public void display(Stats stats){
+    public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");
         stats.add(booster ? Stat.booster : Stat.input, StatValues.content(new Seq<>(fitting)));
     }
 
     @Override
-    public void build(Building build, Table table){
+    public void build(Building build, Table table) {
+        Objects.requireNonNull(table, "table cannot be null");
         var inv = build.getPayloads();
 
         MultiReqImage image = new MultiReqImage();

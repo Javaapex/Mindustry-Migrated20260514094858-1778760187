@@ -20,7 +20,8 @@ public abstract class Consume{
     /**
      * Apply extra filters to a block.
      */
-    public void apply(Block block){
+    public void apply(Block block) {
+        Objects.requireNonNull(block, "block cannot be null");
 
     }
 
@@ -44,7 +45,9 @@ public abstract class Consume{
         return false;
     }
 
-    public void build(Building build, Table table){}
+    public void build(Building build, Table table) {
+        Objects.requireNonNull(table, "table cannot be null");
+        Objects.requireNonNull(build, "build cannot be null");}
 
     /** Called when a consumption is triggered manually. */
     public void trigger(Building build){}
@@ -61,5 +64,6 @@ public abstract class Consume{
         return 1f;
     }
 
-    public void display(Stats stats){}
+    public void display(Stats stats) {
+        Objects.requireNonNull(stats, "stats cannot be null");}
 }

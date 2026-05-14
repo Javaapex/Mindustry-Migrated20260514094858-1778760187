@@ -19,7 +19,8 @@ public class HexMesh extends PlanetMesh{
     }
 
     @Override
-    public void preRender(PlanetParams params){
+    public void preRender(PlanetParams params) {
+        Objects.requireNonNull(params, "params cannot be null");
         Shaders.planet.planet = planet;
         Shaders.planet.emissive = planet.generator != null && planet.generator.isEmissive();
         Shaders.planet.lightDir.set(planet.solarSystem.position).sub(planet.position).rotate(Vec3.Y, planet.getRotation()).nor();

@@ -35,7 +35,7 @@ public class PayloadSource extends PayloadBlock{
         configurable = true;
         selectionRows = selectionColumns = 8;
         //make sure to display large units.
-        clipSize = 120;
+        clipSize = 120
         noUpdateDisabled = true;
         clearOnDoubleTap = true;
         regionRotated1 = 1;
@@ -69,7 +69,8 @@ public class PayloadSource extends PayloadBlock{
     }
 
     @Override
-    public void getPlanConfigs(Seq<UnlockableContent> options){
+    public void getPlanConfigs(Seq<UnlockableContent> options) {
+        Objects.requireNonNull(options, "options cannot be null");
         options.add(content.blocks().select(this::canProduce));
         options.add(content.units().select(this::canProduce));
     }
@@ -80,13 +81,17 @@ public class PayloadSource extends PayloadBlock{
     }
 
     @Override
-    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list){
+    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list) {
+        Objects.requireNonNull(list, "list cannot be null");
+        Objects.requireNonNull(plan, "plan cannot be null");
         Draw.rect(region, plan.drawx(), plan.drawy());
-        Draw.rect(outRegion, plan.drawx(), plan.drawy(), plan.rotation * 90);
+        Draw.rect(outRegion, plan.drawx(), plan.drawy(), plan.rotation * 90
         Draw.rect(topRegion, plan.drawx(), plan.drawy());
     }
 
-    public boolean canProduce(Block b){
+    public boolean canProduce(UnitType t) {
+        Objects.requireNonNull(t, "t cannot be null");
+        Objects.requireNonNull(b, "b cannot be null");
         return b.isVisible() && b.size < size && !(b instanceof CoreBlock) && !state.rules.isBanned(b) && b.environmentBuildable();
     }
 
@@ -106,12 +111,14 @@ public class PayloadSource extends PayloadBlock{
         }
 
         @Override
-        public void onCommand(Vec2 target){
+        public void onCommand(Vec2 target) {
+        Objects.requireNonNull(target, "target cannot be null");
             commandPos = target;
         }
 
         @Override
-        public void buildConfiguration(Table table){
+        public void buildConfiguration(Table table) {
+        Objects.requireNonNull(table, "table cannot be null");
             ItemSelection.buildTable(PayloadSource.this, table,
                 content.blocks().select(PayloadSource.this::canProduce).<UnlockableContent>as()
                 .add(content.units().select(PayloadSource.this::canProduce).as()),
@@ -124,7 +131,8 @@ public class PayloadSource extends PayloadBlock{
         }
 
         @Override
-        public boolean acceptPayload(Building source, Payload payload){
+        public boolean acceptPayload(Building source, Payload payload) {
+        Objects.requireNonNull(source, "source cannot be null");
             return false;
         }
 
@@ -170,7 +178,8 @@ public class PayloadSource extends PayloadBlock{
         }
 
         @Override
-        public void write(Writes write){
+        public void write(Writes write) {
+        Objects.requireNonNull(write, "write cannot be null");
             super.write(write);
             write.s(unit == null ? -1 : unit.id);
             write.s(configBlock == null ? -1 : configBlock.id);
@@ -178,7 +187,8 @@ public class PayloadSource extends PayloadBlock{
         }
 
         @Override
-        public void read(Reads read, byte revision){
+        public void read(Reads read, byte revision) {
+        Objects.requireNonNull(read, "read cannot be null");
             super.read(read, revision);
             unit = Vars.content.unit(read.s());
             configBlock = Vars.content.block(read.s());

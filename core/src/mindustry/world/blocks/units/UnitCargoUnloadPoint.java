@@ -74,12 +74,15 @@ public class UnitCargoUnloadPoint extends Block{
         }
 
         @Override
-        public int acceptStack(Item item, int amount, Teamc source){
+        public int acceptStack(Item item, int amount, Teamc source) {
+        Objects.requireNonNull(source, "source cannot be null");
+        Objects.requireNonNull(item, "item cannot be null");
             return Math.min(itemCapacity - items.total(), amount);
         }
 
         @Override
-        public void buildConfiguration(Table table){
+        public void buildConfiguration(Table table) {
+        Objects.requireNonNull(table, "table cannot be null");
             ItemSelection.buildTable(UnitCargoUnloadPoint.this, table, content.items(), () -> item, this::configure);
         }
 
@@ -89,14 +92,16 @@ public class UnitCargoUnloadPoint extends Block{
         }
 
         @Override
-        public void write(Writes write){
+        public void write(Writes write) {
+        Objects.requireNonNull(write, "write cannot be null");
             super.write(write);
             write.s(item == null ? -1 : item.id);
             write.bool(stale);
         }
 
         @Override
-        public void read(Reads read, byte revision){
+        public void read(Reads read, byte revision) {
+        Objects.requireNonNull(read, "read cannot be null");
             super.read(read, revision);
             item = Vars.content.item(read.s());
             stale = read.bool();
